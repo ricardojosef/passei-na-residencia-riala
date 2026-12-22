@@ -1,0 +1,65 @@
+@import 'tailwindcss';
+
+/* Modo escuro controlado pelo app (Automático / Claro / Escuro), não só pelo sistema. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-marca: #1f4e5f;
+  --color-marca-forte: #173d4a;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, 'Segoe UI', Roboto, sans-serif;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-stone-50 text-base text-stone-900 antialiased dark:bg-stone-950 dark:text-stone-100;
+    font-family: var(--font-sans);
+  }
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    touch-action: manipulation;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-marca dark:outline-teal-300;
+  }
+}
+
+@layer components {
+  /* Fonte de 16 px ou mais em campos: evita o zoom automático do iOS. */
+  .campo {
+    @apply block min-h-11 w-full rounded-xl border border-stone-300 bg-white px-3 text-base text-stone-900 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-100;
+  }
+
+  /* Alvos de toque com pelo menos 44 px. */
+  .botao-primario {
+    @apply inline-flex min-h-11 items-center justify-center rounded-xl bg-marca px-4 text-base font-semibold text-white active:bg-marca-forte disabled:opacity-60 dark:bg-teal-300 dark:text-stone-950;
+  }
+  .botao-secundario {
+    @apply inline-flex min-h-11 items-center justify-center rounded-xl border border-stone-300 px-4 text-base dark:border-stone-700;
+  }
+  .botao-secundario-invertido {
+    @apply inline-flex min-h-11 items-center justify-center rounded-xl px-3 text-base opacity-80;
+  }
+  .botao-perigo {
+    @apply inline-flex min-h-11 items-center justify-center rounded-xl bg-red-800 px-4 text-base font-semibold text-white dark:bg-red-300 dark:text-stone-950;
+  }
+  .botao-texto {
+    @apply inline-flex min-h-11 items-center justify-center px-2 text-base text-marca underline-offset-4 active:underline dark:text-teal-300;
+  }
+  .botao-opcao {
+    @apply min-h-11 rounded-xl border border-stone-300 px-2 text-base dark:border-stone-700;
+  }
+  .botao-opcao-ativo {
+    @apply border-marca bg-marca/10 font-semibold dark:border-teal-300 dark:bg-teal-300/10;
+  }
+}

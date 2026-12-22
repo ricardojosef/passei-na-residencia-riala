@@ -1,0 +1,28 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Contas que podem usar o app. Cada conta só enxerga a própria pasta users/{uid}.
+    // Troque pelos UIDs de Authentication → Usuários (docs/CONFIGURACAO.md, passo 6.2).
+    // O UID não é segredo: pode ficar no repositório público.
+    function contasAutorizadas() {
+      return [
+        'UID_DA_RIALA',
+        'UID_DE_SUPORTE'
+      ];
+    }
+
+    function ehDono(uid) {
+      return request.auth != null
+        && request.auth.uid == uid
+        && request.auth.uid in contasAutorizadas();
+    }
+
+    match /users/{uid}/{caminho=**} {
+      allow read, write: if ehDono(uid);
+    }
+
+    // Qualquer outro caminho fica bloqueado (regra padrão do Firestore).
+  }
+}
