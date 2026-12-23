@@ -39,10 +39,16 @@ Não ative o login com Google: ele falha no app instalado no iPhone e no iPad.
 
 ## 4. Criar o seu usuário
 
+São duas contas: a da **Riala** (a usuária do app) e a do **técnico** (testes e suporte).
+
+**Conta da Riala**
 1. Ainda em Authentication, abra a aba **Usuários** (*Users*) → **Adicionar usuário** (*Add user*).
-2. Digite seu e-mail e uma senha forte (de preferência gerada pelo gerenciador de senhas do iPhone). Toque em **Adicionar usuário**.
-3. Na lista, aparece a coluna **UID do usuário** (*User UID*), algo como `a1B2c3D4e5...`. Copie e guarde.
-4. Repita para a **segunda conta** (a de testes e suporte), com outro e-mail. Guarde o UID dela também.
+2. Digite o e-mail da Riala e uma senha provisória. Toque em **Adicionar usuário**.
+3. Na lista, aparece a coluna **UID do usuário** (*User UID*), algo como `a1B2c3D4e5...`. Copie e guarde como "UID da Riala".
+4. Para a Riala escolher a própria senha: no app, na tela de entrada, ela digita o e-mail e toca em **Esqueci a senha**. O link chega por e-mail. Assim só ela conhece a senha.
+
+**Conta do técnico**
+5. Repita os passos 1 a 3 com o seu e-mail e uma senha sua. Guarde como "UID de suporte".
 
 O UID é o que libera os dados nas regras. Ele não é secreto: pode ficar no repositório público. Cada conta só enxerga os próprios dados: a conta de suporte não vê os estudos da Riala, e testes feitos nela não bagunçam os dados reais.
 
@@ -114,7 +120,7 @@ São três arquivos do repositório (todos podem ser públicos):
 | O quê | Onde |
 |---|---|
 | Bloco `firebaseConfig` (passo 2) | `src/firebase/config.ts`, dentro de `configuracaoFirebase` |
-| UID da Riala e UID da conta de suporte (passo 4) | `firestore.rules`, no lugar de `UID_DA_RIALA` e `UID_DE_SUPORTE` |
+| UID da Riala e UID de suporte (passo 4) | `firestore.rules`: o da Riala no lugar de `UID_DA_RIALA`, o seu no lugar de `UID_DE_SUPORTE` |
 | ID do projeto (o `projectId` do bloco) | `.firebaserc`, no lugar de `COLOQUE_AQUI_O_ID_DO_PROJETO` |
 
 Depois: publique as regras (passo 6.2) e envie para o GitHub. O site é republicado sozinho.
