@@ -27,7 +27,7 @@ function NomeExibido() {
   }
 
   return (
-    <Cartao titulo="Nome exibido">
+    <Cartao titulo="Nome exibido" tutorial="config-nome">
       <form onSubmit={aoSalvar} className="space-y-3">
         <p className="text-base text-stone-600 dark:text-stone-400">
           Usado na saudação, nos relatórios e no título da aba. O nome do ícone na Tela de Início só muda numa nova
@@ -70,7 +70,7 @@ const OPCOES_TEMA: { valor: Tema; rotulo: string }[] = [
 function Aparencia() {
   const [tema, setTema] = useState<Tema>(lerTema)
   return (
-    <Cartao titulo="Aparência neste aparelho">
+    <Cartao titulo="Aparência neste aparelho" tutorial="config-tema">
       <div role="radiogroup" aria-label="Tema" className="grid grid-cols-3 gap-2">
         {OPCOES_TEMA.map(({ valor, rotulo }) => (
           <button

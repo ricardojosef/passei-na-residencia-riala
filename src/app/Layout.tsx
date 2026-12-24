@@ -1,6 +1,7 @@
 import { NavLink, Outlet } from 'react-router'
 import { useSessaoAtiva } from '../auth/Sessao'
 import { IndicadorSincronizacao } from '../componentes/IndicadorSincronizacao'
+import { ProvedorTutorial } from '../tutorial/Tutorial'
 import { ITENS_NAVEGACAO } from './navegacao'
 
 const classeItemLateral = ({ isActive }: { isActive: boolean }) =>
@@ -38,43 +39,46 @@ function AvisoProblema() {
  */
 export function Layout() {
   return (
-    <div className="min-h-dvh lg:flex">
-      <aside
-        className="hidden lg:sticky lg:top-0 lg:flex lg:h-dvh lg:w-60 lg:shrink-0 lg:flex-col lg:gap-1 lg:border-r lg:border-stone-200 lg:px-3 lg:pt-[max(1rem,env(safe-area-inset-top))] lg:pb-[max(1rem,env(safe-area-inset-bottom))] lg:pl-[max(0.75rem,env(safe-area-inset-left))] dark:lg:border-stone-800"
-      >
-        {/* O nome aparece no máximo uma vez por tela; aqui fica só o tema do app. */}
-        <p className="px-3 pb-4 text-lg font-semibold">Residência</p>
-        <nav aria-label="Navegação" className="flex flex-col gap-1">
+    <ProvedorTutorial>
+      <div className="min-h-dvh lg:flex">
+        <aside
+          className="hidden lg:sticky lg:top-0 lg:flex lg:h-dvh lg:w-60 lg:shrink-0 lg:flex-col lg:gap-1 lg:border-r lg:border-stone-200 lg:px-3 lg:pt-[max(1rem,env(safe-area-inset-top))] lg:pb-[max(1rem,env(safe-area-inset-bottom))] lg:pl-[max(0.75rem,env(safe-area-inset-left))] dark:lg:border-stone-800"
+        >
+          {/* O nome aparece no máximo uma vez por tela; aqui fica só o tema do app. */}
+          <p className="px-3 pb-4 text-lg font-semibold">Residência</p>
+          <nav aria-label="Navegação" data-tutorial="navegacao" className="flex flex-col gap-1">
+            {ITENS_NAVEGACAO.map(({ caminho, rotulo, Icone }) => (
+              <NavLink key={caminho} to={caminho} data-tutorial={`nav${caminho}`} className={classeItemLateral}>
+                <Icone />
+                {rotulo}
+              </NavLink>
+            ))}
+          </nav>
+          <div className="mt-auto px-3">
+            <IndicadorSincronizacao />
+          </div>
+        </aside>
+
+        <div className="min-w-0 flex-1 pt-[env(safe-area-inset-top)] pr-[env(safe-area-inset-right)] pl-[env(safe-area-inset-left)]">
+          <AvisoProblema />
+          <main className="pb-[calc(4.5rem+env(safe-area-inset-bottom))] lg:pb-[env(safe-area-inset-bottom)]">
+            <Outlet />
+          </main>
+        </div>
+
+        <nav
+          aria-label="Navegação"
+          data-tutorial="navegacao"
+          className="fixed inset-x-0 bottom-0 z-40 flex border-t border-stone-200 bg-stone-50/95 pr-[env(safe-area-inset-right)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] backdrop-blur lg:hidden dark:border-stone-800 dark:bg-stone-950/95"
+        >
           {ITENS_NAVEGACAO.map(({ caminho, rotulo, Icone }) => (
-            <NavLink key={caminho} to={caminho} className={classeItemLateral}>
+            <NavLink key={caminho} to={caminho} data-tutorial={`nav${caminho}`} className={classeItemInferior}>
               <Icone />
-              {rotulo}
+              <span className="truncate">{rotulo}</span>
             </NavLink>
           ))}
         </nav>
-        <div className="mt-auto px-3">
-          <IndicadorSincronizacao />
-        </div>
-      </aside>
-
-      <div className="min-w-0 flex-1 pt-[env(safe-area-inset-top)] pr-[env(safe-area-inset-right)] pl-[env(safe-area-inset-left)]">
-        <AvisoProblema />
-        <main className="pb-[calc(4.5rem+env(safe-area-inset-bottom))] lg:pb-[env(safe-area-inset-bottom)]">
-          <Outlet />
-        </main>
       </div>
-
-      <nav
-        aria-label="Navegação"
-        className="fixed inset-x-0 bottom-0 z-40 flex border-t border-stone-200 bg-stone-50/95 pr-[env(safe-area-inset-right)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] backdrop-blur lg:hidden dark:border-stone-800 dark:bg-stone-950/95"
-      >
-        {ITENS_NAVEGACAO.map(({ caminho, rotulo, Icone }) => (
-          <NavLink key={caminho} to={caminho} className={classeItemInferior}>
-            <Icone />
-            <span className="truncate">{rotulo}</span>
-          </NavLink>
-        ))}
-      </nav>
-    </div>
+    </ProvedorTutorial>
   )
 }

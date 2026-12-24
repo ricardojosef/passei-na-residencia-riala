@@ -1,11 +1,10 @@
 import { createContext, use, useEffect, useState, type ReactNode } from 'react'
 import { onAuthStateChanged, signInWithEmailAndPassword, signOut, type User } from 'firebase/auth'
 import { obterServicos, type Servicos } from '../firebase/inicializacao'
-import { observarPerfil, type Perfil } from '../dados/perfil'
+import { observarPerfil, PERFIL_INICIAL, type Perfil } from '../dados/perfil'
 import { rodarMigracoes } from '../dados/migracoes/rodar'
 import type { ResultadoMigracao } from '../dados/migracoes/executor'
 import { verificarPendencias } from '../dados/sincronizacao'
-import { NOME_PADRAO } from '../dominio/nome'
 
 export type ProblemaAcesso = 'sem-permissao' | 'app-desatualizado' | null
 
@@ -65,7 +64,12 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
     return observarPerfil(
       db,
       uid,
-      (perfil) => setPerfilDoUid({ uid, perfil }),
+      (perfil) =>
+        setPerfilDoUid((anterior) => {
+          // Uma vez confirmado, continua confirmado, mesmo se a conexão cair.
+          const confirmado = perfil.confirmado || (anterior?.uid === uid && anterior.perfil.confirmado)
+          return { uid, perfil: { ...perfil, confirmado } }
+        }),
       (erro) => {
         if (erro.code === 'permission-denied') marcarProblema('sem-permissao')
         else console.error('Falha ao ler o perfil', erro)
@@ -74,7 +78,7 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
   }, [servicos, uid])
 
   const perfil: Perfil =
-    perfilDoUid && perfilDoUid.uid === uid ? perfilDoUid.perfil : { nomeExibido: NOME_PADRAO }
+    perfilDoUid && perfilDoUid.uid === uid ? perfilDoUid.perfil : PERFIL_INICIAL
   const problema: ProblemaAcesso = problemaDoUid && problemaDoUid.uid === uid ? problemaDoUid.problema : null
 
   useEffect(() => {

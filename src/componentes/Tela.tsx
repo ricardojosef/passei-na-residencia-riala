@@ -16,9 +16,13 @@ export function Tela({ titulo, children }: { titulo: string; children: ReactNode
   )
 }
 
-export function Cartao({ titulo, children }: { titulo?: string; children: ReactNode }) {
+/** `tutorial`: nome pelo qual o tutorial encontra e destaca o cartão. */
+export function Cartao({ titulo, tutorial, children }: { titulo?: string; tutorial?: string; children: ReactNode }) {
   return (
-    <section className="rounded-2xl border border-stone-200 bg-white p-4 dark:border-stone-800 dark:bg-stone-900">
+    <section
+      data-tutorial={tutorial}
+      className="scroll-mt-20 rounded-2xl border border-stone-200 bg-white p-4 dark:border-stone-800 dark:bg-stone-900"
+    >
       {titulo && <h2 className="mb-2 text-lg font-semibold">{titulo}</h2>}
       {children}
     </section>

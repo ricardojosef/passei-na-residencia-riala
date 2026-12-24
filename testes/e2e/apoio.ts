@@ -1,4 +1,5 @@
 import { expect, type Page } from '@playwright/test'
+import { VERSAO_TUTORIAL } from '../../src/tutorial/passos'
 import { lerContasAutorizadas } from '../apoio/regras'
 
 const PROJETO = 'demo-riala'
@@ -11,8 +12,11 @@ export const conta = {
   senha: 'senha-de-teste-123',
 }
 
-/** Zera os emuladores e cria a conta autorizada (com o UID que está nas regras). */
-export async function prepararEmuladores(): Promise<void> {
+/**
+ * Zera os emuladores e cria a conta autorizada (com o UID que está nas regras).
+ * Por padrão a conta já viu o tutorial, para ele não cobrir a tela nos outros testes.
+ */
+export async function prepararEmuladores({ tutorialVisto = true } = {}): Promise<void> {
   const respostas = await Promise.all([
     fetch(`${AUTH}/emulator/v1/projects/${PROJETO}/accounts`, { method: 'DELETE' }),
     fetch(`${FIRESTORE}/emulator/v1/projects/${PROJETO}/databases/(default)/documents`, { method: 'DELETE' }),
@@ -25,6 +29,17 @@ export async function prepararEmuladores(): Promise<void> {
     body: JSON.stringify({ localId: conta.uid, email: conta.email, password: conta.senha }),
   })
   if (!criar.ok) throw new Error(`Falha ao criar conta de teste: ${criar.status} ${await criar.text()}`)
+
+  if (!tutorialVisto) return
+  const perfil = await fetch(
+    `${FIRESTORE}/v1/projects/${PROJETO}/databases/(default)/documents/users/${conta.uid}/config/perfil`,
+    {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer owner' },
+      body: JSON.stringify({ fields: { tutorialVisto: { integerValue: String(VERSAO_TUTORIAL) } } }),
+    },
+  )
+  if (!perfil.ok) throw new Error(`Falha ao criar perfil de teste: ${perfil.status} ${await perfil.text()}`)
 }
 
 export async function entrar(page: Page): Promise<void> {

@@ -100,7 +100,9 @@ Navegação: barra inferior no iPhone; barra lateral no iPad em paisagem.
 3. **Erros**: caderno de erros com filtros por prova, área, tema, motivo e status.
 4. **Revisar**: flashcards.
 5. **Evolução**: metas e gráficos.
-6. **Mais**: 2ª fase e currículo, cronograma, metas, configurações e backup.
+6. **Mais**: 2ª fase e currículo, cronograma, metas, configurações, backup e tutorial.
+
+**Tutorial guiado**: abre uma vez por conta, no primeiro login, e pode ser revisto em Mais → Tutorial. Ao entregar uma fase, atualizar os passos e a versão em `src/tutorial/passos.ts`.
 
 ## 6. Correção de provas (o coração do app)
 

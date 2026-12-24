@@ -11,6 +11,7 @@ export function IndicadorSincronizacao() {
       role="status"
       title={longo}
       data-status={status}
+      data-tutorial="sincronizacao"
       className="inline-flex items-center gap-1.5 text-sm text-stone-500 dark:text-stone-400"
     >
       <span

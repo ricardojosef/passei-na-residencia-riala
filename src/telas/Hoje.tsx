@@ -26,7 +26,7 @@ export function Hoje() {
       </p>
 
       {!instalado && (
-        <Cartao titulo="Instale na Tela de Início">
+        <Cartao titulo="Instale na Tela de Início" tutorial="hoje-instalar">
           <p className="text-base text-stone-700 dark:text-stone-300">
             No Safari, toque em Compartilhar e depois em <strong>Adicionar à Tela de Início</strong>. Instalado, o app
             abre em tela cheia, funciona offline e seus dados ficam mais protegidos contra a limpeza automática do Safari.
@@ -38,7 +38,7 @@ export function Hoje() {
         </Cartao>
       )}
 
-      <Cartao titulo="Próximas 2 horas">
+      <Cartao titulo="Próximas 2 horas" tutorial="hoje-plano">
         <EmBreve fase={2}>O plano em blocos, o cronômetro e as horas da semana chegam aqui.</EmBreve>
       </Cartao>
       <Cartao titulo="Cards de hoje">
