@@ -5,6 +5,9 @@ import { NOME_PADRAO } from '../dominio/nome'
 
 const MENSAGENS: Record<string, string> = {
   'auth/invalid-credential': 'E-mail ou senha incorretos.',
+  // Sem a proteção contra enumeração de e-mails, o Firebase separa os dois casos; a mensagem é a mesma.
+  'auth/wrong-password': 'E-mail ou senha incorretos.',
+  'auth/user-not-found': 'E-mail ou senha incorretos.',
   'auth/invalid-email': 'Confira o e-mail.',
   'auth/missing-password': 'Digite a senha.',
   'auth/too-many-requests': 'Muitas tentativas. Espere alguns minutos e tente de novo.',

@@ -23,7 +23,11 @@ export default defineConfig({
     trace: 'retain-on-failure',
   },
   projects: [
-    { name: 'ipad-paisagem', use: { ...devices['iPad (gen 11) landscape'] } },
+    {
+      // O perfil do Playwright usa 944 px de largura; o iPad de verdade tem 1180 × 820 em paisagem.
+      name: 'ipad-paisagem',
+      use: { ...devices['iPad (gen 11) landscape'], viewport: { width: 1180, height: 820 } },
+    },
     { name: 'ipad-retrato', use: { ...devices['iPad (gen 11)'] } },
     {
       // Split View: o app ocupa metade da tela do iPad em paisagem.
