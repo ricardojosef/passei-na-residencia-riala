@@ -1,8 +1,8 @@
 /**
- * Roteiro do tutorial. Ao entregar uma fase, reescreva os passos dela, tire o `fase`
- * e aumente VERSAO_TUTORIAL: o tutorial volta a abrir uma vez em cada conta.
+ * Roteiro do tutorial. Ao mudar uma tela, reescreva o passo dela e aumente
+ * VERSAO_TUTORIAL: o tutorial volta a abrir uma vez em cada conta.
  */
-export const VERSAO_TUTORIAL = 1
+export const VERSAO_TUTORIAL = 2
 
 export interface Passo {
   id: string
@@ -12,8 +12,6 @@ export interface Passo {
   caminho: string
   /** Valor de data-tutorial do elemento destacado. Sem alvo, o balão fica no centro. */
   alvo?: string
-  /** Fase em que o recurso chega, se ainda não existe. */
-  fase?: number
   /** Só faz sentido fora do app instalado. */
   soSemInstalar?: boolean
 }
@@ -23,7 +21,7 @@ const PASSOS: readonly Passo[] = [
     id: 'inicio',
     titulo: 'Conheça o app',
     texto:
-      'Um passeio de cerca de 1 minuto pelas telas. Se preferir, pule agora e veja depois em Mais → Tutorial.',
+      'Um passeio de cerca de 2 minutos pelas telas. Se preferir, pule agora e veja depois em Mais → Tutorial.',
     caminho: '/hoje',
   },
   {
@@ -38,46 +36,63 @@ const PASSOS: readonly Passo[] = [
     id: 'hoje',
     titulo: 'Hoje: comece por aqui',
     texto:
-      'Ao abrir o app, olhe esta tela primeiro. Ela vai mostrar o que fazer nas próximas 2 horas, com cronômetro e as horas da semana.',
+      'O plano das próximas 2 horas já vem pronto, com o porquê de cada bloco. Toque em Começar: o cronômetro liga e a tela certa abre.',
     caminho: '/hoje',
     alvo: 'hoje-plano',
-    fase: 2,
+  },
+  {
+    id: 'cronometro',
+    titulo: 'Conte o tempo com um toque',
+    texto: 'Pode bloquear a tela ou fechar o app: o tempo continua certo. Esqueceu de ligar? Lance depois em Mais → Metas e tempo.',
+    caminho: '/hoje',
+    alvo: 'hoje-cronometro',
+  },
+  {
+    id: 'semana',
+    titulo: 'A meta é da semana',
+    texto: 'Perdeu a terça? As horas se redistribuem até domingo. Marque os dias de plantão em Mais → Metas e tempo.',
+    caminho: '/hoje',
+    alvo: 'hoje-semana',
   },
   {
     id: 'provas',
-    titulo: 'Provas: corrija aqui',
+    titulo: 'Provas: traga as suas',
     texto:
-      'Depois de resolver uma prova, você vai importar o PDF, marcar as respostas e ver a nota por área. As questões do MedCel continuam lá; o app complementa.',
+      'Importar prova lê o PDF e o gabarito. Depois, marque as respostas na grade, faça um simulado com relógio ou envie o PDF já respondido com o Pencil. Fez no MedCel? Use Registrar questões.',
     caminho: '/provas',
-    alvo: 'nav/provas',
-    fase: 3,
+    alvo: 'provas-acoes',
   },
   {
     id: 'erros',
     titulo: 'Erros: descubra o porquê',
     texto:
-      'Cada questão errada vai para este caderno. Marque o motivo (não sabia, esqueci, desatenção…) e filtre por área ou tema para escolher o que estudar.',
+      'Ao corrigir, marque com um toque o motivo de cada erro. Tudo vem para este caderno, com filtros por área, tema e motivo. Resolveu? Marque e ele sai da lista.',
     caminho: '/erros',
     alvo: 'nav/erros',
-    fase: 3,
   },
   {
     id: 'revisar',
     titulo: 'Revisar: não esqueça',
     texto:
-      'Os erros viram flashcards, que voltam na hora certa para fixar. Um pouco por dia rende mais do que acumular.',
+      'Crie cards a partir dos erros. Eles voltam na hora certa: responda e diga se errou, se foi difícil, bom ou fácil. Os rascunhos da IA só entram depois que você aprova.',
     caminho: '/revisar',
-    alvo: 'nav/revisar',
-    fase: 5,
+    alvo: 'revisar-acoes',
   },
   {
     id: 'evolucao',
     titulo: 'Evolução: ajuste a rota',
     texto:
-      'Veja a nota de cada prova em relação à meta, os temas mais fracos e as horas por semana. Use para decidir a próxima semana de estudo.',
+      'Aqui estão a nota de cada prova em relação à meta, os temas a atacar primeiro, os motivos dos erros e as horas. O que mais cai no Einstein sai só das provas importadas.',
     caminho: '/evolucao',
-    alvo: 'nav/evolucao',
-    fase: 6,
+    alvo: 'evolucao-notas',
+  },
+  {
+    id: 'ia',
+    titulo: 'IA, se quiser',
+    texto:
+      'Com uma chave gratuita do Gemini, o app lê suas marcas no PDF e explica os erros. É opcional. Nunca envie dados de pacientes.',
+    caminho: '/mais/ia',
+    alvo: 'ia-chave',
   },
   {
     id: 'sincronizacao',

@@ -1,6 +1,8 @@
 import { NavLink, Outlet } from 'react-router'
 import { useSessaoAtiva } from '../auth/Sessao'
 import { IndicadorSincronizacao } from '../componentes/IndicadorSincronizacao'
+import { ProvedorDados } from '../dados/Dados'
+import { ProvedorServicos } from '../dados/servicos'
 import { ProvedorTutorial } from '../tutorial/Tutorial'
 import { ITENS_NAVEGACAO } from './navegacao'
 
@@ -39,6 +41,8 @@ function AvisoProblema() {
  */
 export function Layout() {
   return (
+    <ProvedorDados>
+    <ProvedorServicos>
     <ProvedorTutorial>
       <div className="min-h-dvh lg:flex">
         <aside
@@ -80,5 +84,7 @@ export function Layout() {
         </nav>
       </div>
     </ProvedorTutorial>
+    </ProvedorServicos>
+    </ProvedorDados>
   )
 }

@@ -100,7 +100,7 @@ Firestore Database → aba **Uso** (*Usage*). O limite gratuito é 1 GiB guardad
 
 O repositório precisa continuar **público** para o Pages ser gratuito. Por isso PDFs e provas nunca entram nele.
 
-## 8. Gerar a chave do Gemini (só será usada na Fase 4)
+## 8. Gerar a chave do Gemini (opcional, só para a IA)
 
 1. Abra <https://aistudio.google.com> e entre com a conta Google.
 2. Toque em **Get API key** → **Create API key**. Prefira criar num **projeto novo**, separado do Firebase.
@@ -110,7 +110,7 @@ O repositório precisa continuar **público** para o Pages ser gratuito. Por iss
 - **Não ative faturamento** (*billing*) no projeto da chave. Sem faturamento, o Google não tem como cobrar: ao atingir o limite gratuito, a chamada só falha até o dia seguinte, e o app retoma depois.
 - No plano gratuito, **o Google pode usar o que você envia para melhorar os produtos dele**. Envie só provas e questões. **Nunca envie dados de pacientes.**
 - Limites gratuitos observados em dez/2026: cerca de 5 chamadas por minuto e 20 por dia no Gemini Flash; cerca de 15 por minuto e 500 por dia no Flash-Lite. Eles mudam. Confira em AI Studio → **Rate limits**.
-- A chave é digitada no app, em **Mais → Configurações**, separadamente em cada aparelho. Ela fica só no aparelho: não sincroniza, não vai para o backup.
+- A chave é digitada no app, em **Mais → Inteligência artificial**, separadamente em cada aparelho. Ela fica só no aparelho: não sincroniza, não vai para o backup.
 - Opcional, mais seguro: no Google Cloud Console do projeto da chave, em **APIs e serviços → Credenciais**, edite a chave e restrinja-a à **Generative Language API**.
 
 ## 9. Passar os dados para o projeto
@@ -144,13 +144,39 @@ Por que isso importa:
 
 Repita no iPhone.
 
-## 11. Teste da Fase 1
+## 11. Testar a sincronização
 
 1. No iPad, em **Mais → Configurações**, mude o nome exibido (por exemplo, para "Riala teste").
 2. No iPhone, abra o app: a saudação da tela Hoje deve mudar em poucos segundos.
 3. Ligue o **modo avião** no iPad e mude o nome de novo. O indicador deve mostrar **pendente**. Feche e reabra o app, ainda em modo avião: a mudança continua lá.
 4. Desligue o modo avião: o indicador volta para **sincronizado**, e o iPhone mostra o nome novo.
 5. Volte o nome para "Riala".
+
+## 12. Colocar as provas no app
+
+As provas não ficam no repositório, que é público. Elas entram por dentro do app e ficam só na conta da dona.
+
+**Pacote de provas (arquivo `.json`), o caminho mais rápido:**
+
+1. Entre no app com a conta da Riala, de preferência no computador onde o arquivo está. Cada conta tem os seus próprios dados: o que entra na conta de suporte não aparece na da Riala.
+2. Abra **Provas → Importar pacote** e escolha o arquivo.
+3. Espere o indicador mostrar **sincronizado** antes de fechar. As provas aparecem no iPad e no iPhone.
+
+Importar o mesmo pacote de novo não duplica nem apaga nada. O pacote traz textos e gabaritos, mas não as figuras. Para vê-las, abra a prova, toque em **Anexar o PDF da prova** e escolha o PDF.
+
+**Uma prova em PDF:** toque em **Provas → Importar prova**, escolha o PDF, confira o que o app leu e informe o gabarito. Funciona sem IA quando o PDF tem texto selecionável.
+
+Antes de confiar numa nota, confira no app se o gabarito está como preliminar ou definitivo. Quando sair o definitivo, corrija-o na tela da prova: as notas são recalculadas.
+
+## 13. Conferir no iPad
+
+1. Abra uma prova, toque em **Marcar na grade**, marque algumas questões, feche o app e volte: as respostas continuam lá.
+2. Encerre e veja a correção. Marque o motivo de um erro e crie um card.
+3. Em **Revisar**, faça a revisão do card.
+4. Em **Mais → Inteligência artificial**, cole a chave e toque em **Testar e salvar** (opcional).
+5. Com a chave salva, envie um PDF marcado com o Pencil e compare a leitura com o que foi marcado, antes de usar com uma prova inteira.
+6. Exporte os cards e abra o arquivo no AnkiMobile.
+7. Em **Mais → Backup**, exporte uma cópia e guarde em Arquivos.
 
 ## Problemas comuns
 

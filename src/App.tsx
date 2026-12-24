@@ -8,7 +8,24 @@ import { Configuracoes } from './telas/Configuracoes'
 import { Entrada } from './telas/Entrada'
 import { Hoje } from './telas/Hoje'
 import { Mais } from './telas/Mais'
-import { Erros, Evolucao, Provas, Revisar } from './telas/Secoes'
+import { Backup } from './telas/Backup'
+import { Cards } from './telas/Cards'
+import { Cronograma } from './telas/Cronograma'
+import { Curriculo } from './telas/Curriculo'
+import { Erros } from './telas/Erros'
+import { Evolucao } from './telas/Evolucao'
+import { Ia } from './telas/Ia'
+import { Metas } from './telas/Metas'
+import { Pdfs } from './telas/Pdfs'
+import { Registro } from './telas/Registro'
+import { Revisar } from './telas/Revisar'
+import { SegundaFase, Treino } from './telas/SegundaFase'
+import { Correcao } from './telas/provas/Correcao'
+import { DetalheProva } from './telas/provas/Detalhe'
+import { Importar } from './telas/provas/Importar'
+import { Provas } from './telas/provas/Lista'
+import { QuestaoErro } from './telas/provas/QuestaoErro'
+import { Responder } from './telas/provas/Responder'
 
 function Centro({ children }: { children: React.ReactNode }) {
   return (
@@ -44,11 +61,26 @@ function Rotas() {
       <Route element={<Layout />}>
         <Route path="/hoje" element={<Hoje />} />
         <Route path="/provas" element={<Provas />} />
+        <Route path="/provas/nova" element={<Importar />} />
+        <Route path="/provas/registro" element={<Registro />} />
+        <Route path="/provas/:id" element={<DetalheProva />} />
+        <Route path="/provas/:id/responder/:tentativaId" element={<Responder />} />
+        <Route path="/provas/:id/correcao/:tentativaId" element={<Correcao />} />
+        <Route path="/provas/:id/questao/:tentativaId/:numero" element={<QuestaoErro />} />
         <Route path="/erros" element={<Erros />} />
         <Route path="/revisar" element={<Revisar />} />
+        <Route path="/revisar/cards" element={<Cards />} />
         <Route path="/evolucao" element={<Evolucao />} />
         <Route path="/mais" element={<Mais />} />
         <Route path="/mais/configuracoes" element={<Configuracoes />} />
+        <Route path="/mais/metas" element={<Metas />} />
+        <Route path="/mais/cronograma" element={<Cronograma />} />
+        <Route path="/mais/segunda-fase" element={<SegundaFase />} />
+        <Route path="/mais/segunda-fase/:id" element={<Treino />} />
+        <Route path="/mais/curriculo" element={<Curriculo />} />
+        <Route path="/mais/ia" element={<Ia />} />
+        <Route path="/mais/pdfs" element={<Pdfs />} />
+        <Route path="/mais/backup" element={<Backup />} />
         <Route path="*" element={<Navigate to="/hoje" replace />} />
       </Route>
     </Routes>

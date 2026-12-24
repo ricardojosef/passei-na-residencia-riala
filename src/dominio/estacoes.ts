@@ -1,0 +1,145 @@
+import type { Estacao } from './tipos'
+
+const e = (id: string, tipo: Estacao['tipo'], minutos: number, titulo: string, cenario: string, itens: string[]): Estacao => ({
+  id,
+  titulo,
+  tipo,
+  minutos,
+  cenario,
+  itens,
+  treinos: [],
+})
+
+/**
+ * Modelos em rascunho, para revisar com preceptor. São roteiros de treino, não protocolos.
+ * Duração conforme a referência do Einstein: 8 min nas clínicas e 4 min nas de habilidade.
+ */
+export const ESTACOES_MODELO: Estacao[] = [
+  e('pcr', 'clinica', 8, 'Parada cardiorrespiratória em adulto', 'Paciente internado encontrado sem resposta na enfermaria. Você é a primeira pessoa a chegar; há equipe e carrinho de emergência.', [
+    'Confere a segurança da cena e a responsividade',
+    'Chama ajuda e pede o desfibrilador',
+    'Checa pulso central e respiração em até 10 segundos',
+    'Inicia compressões: centro do tórax, 100 a 120 por minuto, 5 a 6 cm, com retorno completo',
+    'Ventila na relação 30:2 sem via aérea avançada',
+    'Reveza quem comprime a cada 2 minutos e minimiza as pausas',
+    'Reconhece o ritmo: chocável ou não chocável',
+    'Aplica o choque com segurança quando indicado e retoma as compressões na hora',
+    'Pede acesso venoso e indica a adrenalina no momento certo para o ritmo',
+    'Procura causas reversíveis (5 H e 5 T)',
+    'Comunica-se em alça fechada e distribui funções',
+    'Descreve os cuidados após o retorno da circulação',
+  ]),
+  e('via-aerea', 'habilidade', 4, 'Via aérea: ventilação e intubação', 'Paciente com rebaixamento e insuficiência respiratória, com indicação de via aérea definitiva.', [
+    'Usa equipamento de proteção individual',
+    'Avalia preditores de via aérea difícil',
+    'Prepara e testa material: aspirador, laringoscópio, tubos, guia, capnógrafo',
+    'Monitoriza e pré-oxigena',
+    'Posiciona o paciente em olfativo, se não houver trauma cervical',
+    'Ventila com bolsa-válvula-máscara com vedação correta',
+    'Define sedativo e bloqueador, com justificativa',
+    'Introduz o tubo sob visão direta e infla o balonete',
+    'Confirma a posição com capnografia e ausculta',
+    'Fixa o tubo e verbaliza o plano B para falha',
+  ]),
+  e('choque-septico', 'clinica', 8, 'Choque séptico', 'Adulto com febre, confusão, hipotensão e taquipneia no pronto-socorro.', [
+    'Lava as mãos, apresenta-se e avalia ABC',
+    'Reconhece sepse e sinais de hipoperfusão',
+    'Monitoriza e obtém acesso venoso',
+    'Colhe lactato e culturas sem atrasar o antibiótico',
+    'Inicia antibiótico de amplo espectro na primeira hora',
+    'Indica cristaloide e reavalia a resposta ao volume',
+    'Inicia noradrenalina se a hipotensão persistir, com alvo de PAM de 65 mmHg',
+    'Procura e controla o foco',
+    'Reavalia lactato e perfusão',
+    'Solicita UTI e explica o quadro à família',
+  ]),
+  e('mas-noticias', 'clinica', 8, 'Comunicação de más notícias', 'Comunicar a familiar um diagnóstico grave de paciente internado. Use a estrutura SPIKES.', [
+    'Prepara um ambiente privado e sem interrupções',
+    'Apresenta-se e confirma quem é a pessoa e o vínculo',
+    'Pergunta o que ela já sabe',
+    'Pergunta o quanto quer saber',
+    'Avisa que a notícia é difícil antes de contar',
+    'Informa em linguagem simples, sem jargão',
+    'Faz silêncio e acolhe a emoção',
+    'Valida sentimentos sem falsas promessas',
+    'Confere o entendimento e responde às dúvidas',
+    'Combina os próximos passos e se coloca à disposição',
+  ]),
+  e('acesso-central', 'habilidade', 4, 'Acesso venoso central', 'Paciente em choque precisa de acesso central para vasopressor. Punção de jugular interna guiada por ultrassom, em manequim.', [
+    'Confirma a indicação, as contraindicações e o consentimento',
+    'Higieniza as mãos e usa barreira estéril máxima',
+    'Faz antissepsia com clorexidina e coloca campo amplo',
+    'Posiciona e identifica a veia com ultrassom',
+    'Faz anestesia local',
+    'Punciona sob visão, aspirando, e confirma sangue venoso',
+    'Passa o fio-guia sem resistência e nunca o solta',
+    'Dilata, passa o cateter e retira o fio-guia',
+    'Testa refluxo em todas as vias, fixa e cobre',
+    'Pede radiografia e cita as complicações',
+  ]),
+  e('dor-toracica', 'clinica', 8, 'Dor torácica na emergência', 'Adulto com dor torácica opressiva há 1 hora.', [
+    'Apresenta-se, avalia ABC e monitoriza',
+    'Pede e interpreta o eletrocardiograma em até 10 minutos',
+    'Caracteriza a dor e os fatores de risco',
+    'Faz exame dirigido, com pulsos e ausculta',
+    'Cita diagnósticos que não podem passar: síndrome coronariana, dissecção, embolia, pneumotórax',
+    'Pede troponina seriada',
+    'Indica antiagregação após afastar contraindicações',
+    'Define a estratégia de reperfusão e o tempo quando há supradesnivelamento',
+    'Explica a conduta ao paciente',
+  ]),
+  e('trauma', 'clinica', 8, 'Atendimento inicial ao trauma', 'Vítima de colisão de moto trazida pelo resgate, com hipotensão.', [
+    'Garante segurança e equipamento de proteção',
+    'Controla hemorragia externa exsanguinante',
+    'A: via aérea pérvia com restrição cervical',
+    'B: expõe o tórax, examina e trata lesões com risco imediato',
+    'C: avalia choque, dois acessos calibrosos, sangue e fonte do sangramento',
+    'D: Glasgow, pupilas e lateralização',
+    'E: expõe por completo e previne hipotermia',
+    'Usa FAST e radiografias como adjuntos',
+    'Reavalia após cada intervenção',
+    'Indica cirurgia ou transferência sem atraso',
+  ]),
+  e('desidratacao', 'clinica', 8, 'Criança com diarreia e desidratação', 'Lactente com diarreia e vômitos há 2 dias. O cuidador está presente.', [
+    'Apresenta-se ao cuidador e à criança',
+    'Colhe história: diurese, vômitos, sangue nas fezes, alimentação e vacinas',
+    'Avalia estado geral, olhos, sede, lágrimas e sinal da prega',
+    'Classifica o grau de desidratação',
+    'Escolhe o plano A, B ou C, com justificativa',
+    'Ensina a preparar e oferecer o soro oral',
+    'Orienta manter o aleitamento e a alimentação',
+    'Explica os sinais de alarme e quando voltar',
+    'Confere se o cuidador entendeu',
+  ]),
+  e('pre-eclampsia', 'clinica', 8, 'Gestante com pressão alta', 'Gestante no terceiro trimestre com cefaleia e pressão de 170 × 110 mmHg.', [
+    'Apresenta-se e confirma idade gestacional e pré-natal',
+    'Pergunta sobre cefaleia, escotomas, epigastralgia e movimentos fetais',
+    'Repete a medida da pressão com técnica correta',
+    'Avalia reflexos, edema e vitalidade fetal',
+    'Reconhece sinais de gravidade',
+    'Pede exames para lesão de órgão-alvo e HELLP',
+    'Indica sulfato de magnésio e diz como monitorar a toxicidade',
+    'Trata a crise hipertensiva com droga adequada à gestação',
+    'Discute o momento da resolução da gestação',
+    'Explica o quadro com clareza e acolhimento',
+  ]),
+  e('artigo', 'artigo', 8, 'Análise crítica de artigo', 'Leia o resumo de um ensaio clínico escolhido por você e responda em voz alta.', [
+    'Formula a pergunta no formato PICO',
+    'Identifica o desenho do estudo',
+    'Avalia randomização, sigilo de alocação e cegamento',
+    'Verifica perdas e análise por intenção de tratar',
+    'Identifica o desfecho primário e se importa ao paciente',
+    'Interpreta risco relativo, redução absoluta e NNT',
+    'Interpreta o intervalo de confiança e o valor de p',
+    'Aponta vieses e conflitos de interesse',
+    'Discute a validade externa: serve para o seu paciente?',
+    'Conclui em uma frase o que muda na prática',
+  ]),
+]
+
+/** Modelos do app mais as estações da conta; a versão da conta prevalece. */
+export function juntarEstacoes(daConta: readonly Estacao[]): Estacao[] {
+  const proprias = new Map(daConta.map((x) => [x.id, x]))
+  const modelos = ESTACOES_MODELO.map((m) => proprias.get(m.id) ?? m)
+  return [...modelos, ...daConta.filter((x) => !ESTACOES_MODELO.some((m) => m.id === x.id))]
+}

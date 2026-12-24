@@ -2,6 +2,8 @@ import { useState, type FormEvent } from 'react'
 import { Link } from 'react-router'
 import { useSessaoAtiva } from '../auth/Sessao'
 import { Cartao, Tela } from '../componentes/Tela'
+import { CampoNumero, Escolha } from '../componentes/ui'
+import { useDados } from '../dados/contexto'
 import { salvarNomeExibido } from '../dados/perfil'
 import { VERSAO_ESQUEMA } from '../dados/migracoes/rodar'
 import { NOME_TAMANHO_MAXIMO, validarNomeExibido } from '../dominio/nome'
@@ -93,6 +95,64 @@ function Aparencia() {
   )
 }
 
+function Flashcards() {
+  const { prefs, mudarPrefs } = useDados()
+  return (
+    <Cartao titulo="Flashcards">
+      <div className="space-y-3">
+        <Escolha
+          rotulo="Onde revisar os cards"
+          opcoes={[
+            { valor: 'app', rotulo: 'Revisar aqui' },
+            { valor: 'anki', rotulo: 'Revisar no Anki' },
+          ]}
+          valor={prefs.destinoCards}
+          aoMudar={(destinoCards) => mudarPrefs({ destinoCards })}
+        />
+        <p className="text-base texto-fraco">Escolha um só, para não ter duas filas. A exportação para o Anki fica em Revisar → Todos os cards.</p>
+        <CampoNumero rotulo="Cards novos por dia" valor={prefs.novosPorDia} max={200} aoMudar={(n) => mudarPrefs({ novosPorDia: Math.round(n) })} />
+      </div>
+    </Cartao>
+  )
+}
+
+function PesosPrioridade() {
+  const { prefs, mudarPrefs } = useDados()
+  const { pesos } = prefs
+  return (
+    <Cartao titulo="Pesos da prioridade">
+      <p className="mb-3 text-base texto-fraco">Mudam a ordem dos temas no plano da tela Hoje. Na dúvida, deixe como está.</p>
+      <div className="grid gap-3 sm:grid-cols-3">
+        <CampoNumero
+          rotulo="Provas VUNESP"
+          ajuda="Quantas vezes pesam mais que as outras (padrão 1,5)."
+          valor={pesos.vunesp}
+          min={0.5}
+          max={5}
+          passo={0.1}
+          aoMudar={(vunesp) => mudarPrefs({ pesos: { ...pesos, vunesp } })}
+        />
+        <CampoNumero
+          rotulo="Meia-vida do erro (dias)"
+          ajuda="Depois disso, um erro pesa metade (padrão 60)."
+          valor={pesos.meiaVidaDias}
+          min={7}
+          max={365}
+          aoMudar={(meiaVidaDias) => mudarPrefs({ pesos: { ...pesos, meiaVidaDias } })}
+        />
+        <CampoNumero
+          rotulo="Tempo sem revisar"
+          ajuda="0 ignora; 1 pode até dobrar a prioridade (padrão 1)."
+          valor={pesos.tempo}
+          max={3}
+          passo={0.1}
+          aoMudar={(tempo) => mudarPrefs({ pesos: { ...pesos, tempo } })}
+        />
+      </div>
+    </Cartao>
+  )
+}
+
 function Aparelho() {
   const armazenamento = useArmazenamentoPersistente()
   const [instalado] = useState(estaInstalado)
@@ -162,6 +222,8 @@ export function Configuracoes() {
       </Link>
       <NomeExibido />
       <Aparencia />
+      <Flashcards />
+      <PesosPrioridade />
       <Aparelho />
       <Conta />
     </Tela>

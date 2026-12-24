@@ -120,11 +120,6 @@ function Passeio({ passos, indice, irPara, fechar }: PropsPasseio) {
             {passo.titulo}
           </h2>
           <p className="mt-1 text-base">{passo.texto}</p>
-          {passo.fase !== undefined && (
-            <p className="mt-2 text-base text-stone-600 dark:text-stone-400">
-              Ainda em construção: chega na Fase {passo.fase}.
-            </p>
-          )}
         </div>
         <div className="mt-3 flex items-center gap-2">
           {!ultimo && (

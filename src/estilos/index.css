@@ -18,6 +18,21 @@
   html.dark {
     color-scheme: dark;
   }
+  /* Séries dos gráficos: paleta validada para daltonismo, com passos próprios no escuro. */
+  html {
+    --serie-1: #257de0;
+    --serie-2: #f47230;
+    --serie-3: #00b894;
+    --serie-4: #f2a600;
+    --serie-5: #ee7fac;
+  }
+  html.dark {
+    --serie-1: #338ced;
+    --serie-2: #e76624;
+    --serie-3: #00a888;
+    --serie-4: #d28e05;
+    --serie-5: #e24d8b;
+  }
   body {
     @apply bg-stone-50 text-base text-stone-900 antialiased dark:bg-stone-950 dark:text-stone-100;
     font-family: var(--font-sans);
@@ -35,9 +50,29 @@
 }
 
 @layer components {
+  .texto-fraco {
+    @apply text-stone-600 dark:text-stone-400;
+  }
+  .linha {
+    @apply flex min-h-12 items-center justify-between gap-3 px-4 py-2 text-base;
+  }
+  .lista {
+    @apply divide-y divide-stone-200 overflow-hidden rounded-2xl border border-stone-200 bg-white dark:divide-stone-800 dark:border-stone-800 dark:bg-stone-900;
+  }
+
   /* Fonte de 16 px ou mais em campos: evita o zoom automático do iOS. */
   .campo {
     @apply block min-h-11 w-full rounded-xl border border-stone-300 bg-white px-3 text-base text-stone-900 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-100;
+  }
+
+  /* Seta própria: o Safari desenha a dele por cima da borda. */
+  select.campo {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%2378716c' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E");
+    background-position: right 0.75rem center;
+    background-repeat: no-repeat;
+    background-size: 0.75rem;
+    padding-right: 2rem;
   }
 
   /* Alvos de toque com pelo menos 44 px. */
