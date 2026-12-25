@@ -1,8 +1,10 @@
 import { useState } from 'react'
 import { Cartao, Tela } from '../componentes/Tela'
 import { Campo, CampoNumero, Confirmar, Escolha, SeletorTema, Voltar } from '../componentes/ui'
+import { Feito, LadrilhoCategoria, Semana } from '../componentes/visual'
 import { novoId } from '../dados/colecoes'
 import { useDados } from '../dados/contexto'
+import { diasDaSemana } from '../dominio/jornada'
 import { dataBr, formatarMinutos } from '../dominio/semana'
 import { nomeArea, nomeTema } from '../dominio/taxonomia'
 import { inicioDaSemana, somarDias } from '../dominio/tempo'
@@ -108,7 +110,7 @@ function Lancamento() {
         <button type="submit" className="botao-primario">
           Registrar tempo
         </button>
-        {aviso && <p role="status">{aviso}</p>}
+        {aviso && (aviso.startsWith('Registrado') ? <Feito>{aviso}</Feito> : <p role="status">{aviso}</p>)}
       </form>
     </Cartao>
   )
@@ -122,7 +124,8 @@ function Historico() {
       <ul className="divide-y divide-stone-200 dark:divide-stone-800">
         {sessoes.slice(0, 15).map((s) => (
           <li key={s.id} className="flex flex-wrap items-center justify-between gap-2 py-2">
-            <span className="text-base">
+            <LadrilhoCategoria categoria={s.categoria} />
+            <span className="min-w-0 flex-1 text-base">
               {dataBr(s.data)} · {formatarMinutos(s.minutos)} · {CATEGORIAS[s.categoria]}
               {s.tema ? ` · ${nomeTema(s.tema)}` : s.area ? ` · ${nomeArea(s.area)}` : ''}
             </span>
@@ -141,13 +144,16 @@ function Historico() {
 }
 
 export function Metas() {
-  const { prefs, mudarPrefs } = useDados()
+  const { prefs, mudarPrefs, sessoes, hoje } = useDados()
   const { questoes, revisao, teoria } = prefs.divisao
   const soma = questoes + revisao + teoria
   return (
     <Tela titulo="Metas">
       <Voltar para="/mais">Mais</Voltar>
       <Cartao titulo="Meta da semana">
+        <div className="mb-5">
+          <Semana dias={diasDaSemana(hoje, sessoes, prefs)} />
+        </div>
         <div className="grid grid-cols-2 gap-3">
           <CampoNumero
             rotulo="Horas por semana"

@@ -3,9 +3,12 @@ import { Link } from 'react-router'
 import { BarrasEmpilhadas, LinhaNotas, type Serie } from '../componentes/graficos'
 import { Cartao, Tela } from '../componentes/Tela'
 import { Escolha, Selo } from '../componentes/ui'
+import { IconeEvolucao } from '../componentes/icones'
+import { BarraRotulada, iconeDaArea, Ladrilho, Vazio } from '../componentes/visual'
 import { useDados } from '../dados/contexto'
 import { usePrioridades } from '../dados/estudo'
 import { GRUPOS_MOTIVO, horasPorSemana, motivosPorMes, notasPorProva } from '../dominio/evolucao'
+import { acertoPorArea } from '../dominio/jornada'
 import { desempenhoPorTema, frequenciaDoTema, MINIMO_PROVAS, rotuloTema } from '../dominio/prioridade'
 import { CORTES_REFERENCIA } from '../dominio/referencias'
 import { AREAS, nomeArea, TIPOS_QUESTAO, type TipoQuestao } from '../dominio/taxonomia'
@@ -25,7 +28,16 @@ function Notas() {
   if (!inst) {
     return (
       <Cartao titulo="Nota por prova" tutorial="evolucao-notas">
-        <p className="text-base texto-fraco">A linha começa quando você corrigir a primeira prova.</p>
+        <Vazio
+          icone={IconeEvolucao}
+          acao={
+            <Link className="botao-secundario" to="/provas">
+              Escolher uma prova
+            </Link>
+          }
+        >
+          A linha começa quando você corrigir a primeira prova.
+        </Vazio>
       </Cartao>
     )
   }
@@ -43,13 +55,39 @@ function Notas() {
             inst === 'einstein'
               ? [
                   { nome: 'Meta', valor: prefs.metaEinstein },
-                  { nome: 'Corte de referência', valor: prefs.corteEinstein },
+                  { nome: 'Corte', valor: prefs.corteEinstein },
                 ]
               : []
           }
         />
         {inst === 'einstein' && <p className="text-sm texto-fraco">{CORTES_REFERENCIA}</p>}
       </div>
+    </Cartao>
+  )
+}
+
+function Areas() {
+  const { provas, tentativas, registros, prefs } = useDados()
+  const areas = acertoPorArea(provas, tentativas, registros)
+  if (!areas.length) return null
+  return (
+    <Cartao titulo="Acerto por área">
+      <p className="mb-4 text-base texto-fraco">
+        Todas as provas corrigidas e as questões registradas. O risco marca a meta de {prefs.metaEinstein}%.
+      </p>
+      <ul className="grid gap-x-8 gap-y-4 sm:grid-cols-2">
+        {areas.map((a) => (
+          <li key={a.area}>
+            <BarraRotulada
+              icone={iconeDaArea(a.area)}
+              rotulo={nomeArea(a.area)}
+              detalhe={`${Math.round(a.percentual)}% em ${a.total}`}
+              valor={a.percentual}
+              marca={prefs.metaEinstein}
+            />
+          </li>
+        ))}
+      </ul>
     </Cartao>
   )
 }
@@ -69,10 +107,13 @@ function Prioridades() {
         <p className="text-base texto-fraco">Importe provas do Einstein ou corrija uma prova para montar a lista.</p>
       ) : (
         <>
-          <ol className="space-y-2">
+          <ol className="space-y-3">
             {prioridades.slice(0, todas ? 30 : 8).map((p, i) => (
-              <li key={p.tema} className="text-base">
-                <strong>{i + 1}.</strong> {p.motivo}
+              <li key={p.tema} className="flex items-start gap-3 text-base">
+                <Ladrilho icone={iconeDaArea(p.area)} />
+                <span className="min-w-0 pt-1.5">
+                  <strong>{i + 1}.</strong> {p.motivo}
+                </span>
               </li>
             ))}
           </ol>
@@ -130,7 +171,7 @@ function Matriz() {
         {QUADROS.map((q) => {
           const itens = temas.filter((t) => t.caiu > 0 === q.cai && t.acerto < meta === q.erra)
           return (
-            <section key={q.id} className={`rounded-xl border p-3 ${q.id === 'atacar' ? 'border-2 border-marca dark:border-teal-300' : 'border-stone-200 dark:border-stone-800'}`}>
+            <section key={q.id} className={`rounded-2xl border p-3 ${q.id === 'atacar' ? 'border-2 border-marca dark:border-teal-300' : 'border-stone-200 dark:border-stone-800'}`}>
               <h3 className="mb-2 text-base font-semibold">
                 {q.titulo} ({itens.length})
               </h3>
@@ -182,11 +223,8 @@ function Perfil() {
             {AREAS.map((a) => ({ a, n: perfil.porArea[a.id] ?? 0 }))
               .sort((x, y) => y.n - x.n)
               .map(({ a, n }) => (
-                <li key={a.id} className="flex justify-between gap-2">
-                  <span>{nomeArea(a.id)}</span>
-                  <span className="tabular-nums">
-                    {n} ({pct(n, perfil.questoes)})
-                  </span>
+                <li key={a.id} className="py-1.5">
+                  <BarraRotulada icone={iconeDaArea(a.id)} rotulo={nomeArea(a.id)} detalhe={`${n} (${pct(n, perfil.questoes)})`} valor={(n / perfil.questoes) * 100} />
                 </li>
               ))}
           </ul>
@@ -229,6 +267,7 @@ export function Evolucao() {
   return (
     <Tela titulo="Evolução">
       <Notas />
+      <Areas />
       <Prioridades />
       <Matriz />
       <Cartao titulo="Por que você erra">

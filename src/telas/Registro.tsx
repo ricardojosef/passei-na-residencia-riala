@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Cartao, Tela } from '../componentes/Tela'
 import { Campo, CampoNumero, Confirmar, SeletorTema, Voltar } from '../componentes/ui'
+import { Feito } from '../componentes/visual'
 import { novoId } from '../dados/colecoes'
 import { useDados } from '../dados/contexto'
 import { useServicos } from '../dados/servicos'
@@ -135,7 +136,7 @@ export function Registro() {
             )}
           </div>
           <p className="text-sm texto-fraco">Com minutos preenchidos, o tempo também entra na semana. Se usou o cronômetro, deixe em 0.</p>
-          {aviso && <p role="status">{aviso}</p>}
+          {aviso && (aviso === 'Registrado.' ? <Feito>{aviso}</Feito> : <p role="status">{aviso}</p>)}
         </form>
       </Cartao>
       {registros.length > 0 && (

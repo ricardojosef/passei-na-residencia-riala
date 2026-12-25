@@ -31,7 +31,7 @@ export default defineConfig({
         scope: './',
         display: 'standalone',
         orientation: 'any',
-        background_color: '#f5f5f4',
+        background_color: '#f1f6f5',
         theme_color: '#1f4e5f',
         icons: [
           { src: 'pwa-64x64.png', sizes: '64x64', type: 'image/png' },
@@ -41,7 +41,7 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,mjs,css,html,svg,png,ico,webmanifest}'],
+        globPatterns: ['**/*.{js,mjs,css,html,svg,png,ico,webmanifest}', '**/lexend-latin-wght*.woff2'],
         cleanupOutdatedCaches: true,
       },
     }),

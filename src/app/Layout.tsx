@@ -1,20 +1,21 @@
 import { NavLink, Outlet } from 'react-router'
 import { useSessaoAtiva } from '../auth/Sessao'
 import { IndicadorSincronizacao } from '../componentes/IndicadorSincronizacao'
+import { CheckAnimado } from '../componentes/visual'
 import { ProvedorDados } from '../dados/Dados'
 import { ProvedorServicos } from '../dados/servicos'
 import { ProvedorTutorial } from '../tutorial/Tutorial'
 import { ITENS_NAVEGACAO } from './navegacao'
 
 const classeItemLateral = ({ isActive }: { isActive: boolean }) =>
-  `flex min-h-11 items-center gap-3 rounded-xl px-3 text-base ${
+  `flex min-h-12 items-center gap-3 rounded-full px-4 text-base transition-colors ${
     isActive
-      ? 'bg-stone-200 font-semibold text-stone-950 dark:bg-stone-800 dark:text-stone-50'
+      ? 'bg-marca/12 font-semibold text-marca dark:bg-teal-300/15 dark:text-teal-300'
       : 'text-stone-600 dark:text-stone-400'
   }`
 
 const classeItemInferior = ({ isActive }: { isActive: boolean }) =>
-  `flex min-h-14 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 text-xs ${
+  `group flex min-h-15 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 text-xs ${
     isActive ? 'font-semibold text-marca dark:text-teal-300' : 'text-stone-500 dark:text-stone-400'
   }`
 
@@ -49,7 +50,10 @@ export function Layout() {
           className="hidden lg:sticky lg:top-0 lg:flex lg:h-dvh lg:w-60 lg:shrink-0 lg:flex-col lg:gap-1 lg:border-r lg:border-stone-200 lg:px-3 lg:pt-[max(1rem,env(safe-area-inset-top))] lg:pb-[max(1rem,env(safe-area-inset-bottom))] lg:pl-[max(0.75rem,env(safe-area-inset-left))] dark:lg:border-stone-800"
         >
           {/* O nome aparece no máximo uma vez por tela; aqui fica só o tema do app. */}
-          <p className="px-3 pb-4 text-lg font-semibold">Residência</p>
+          <p className="flex items-center gap-2.5 px-4 pt-1 pb-5 font-(family-name:--font-titulo) text-lg font-semibold">
+            <CheckAnimado />
+            Residência
+          </p>
           <nav aria-label="Navegação" data-tutorial="navegacao" className="flex flex-col gap-1">
             {ITENS_NAVEGACAO.map(({ caminho, rotulo, Icone }) => (
               <NavLink key={caminho} to={caminho} data-tutorial={`nav${caminho}`} className={classeItemLateral}>
@@ -77,8 +81,10 @@ export function Layout() {
         >
           {ITENS_NAVEGACAO.map(({ caminho, rotulo, Icone }) => (
             <NavLink key={caminho} to={caminho} data-tutorial={`nav${caminho}`} className={classeItemInferior}>
-              <Icone />
-              <span className="truncate">{rotulo}</span>
+              <span className="rounded-full px-3 py-0.5 transition-colors group-aria-[current=page]:bg-marca/12 dark:group-aria-[current=page]:bg-teal-300/15">
+                <Icone />
+              </span>
+              <span className="max-w-full truncate">{rotulo}</span>
             </NavLink>
           ))}
         </nav>

@@ -2,7 +2,8 @@ import { useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { IconeSeta } from '../componentes/icones'
 import { Cartao, Tela } from '../componentes/Tela'
-import { Campo, CampoNumero, Confirmar, Escolha, Selo, Voltar } from '../componentes/ui'
+import { Campo, CampoNumero, Confirmar, Escolha, Progresso, Selo, Voltar } from '../componentes/ui'
+import { Anel, Feito } from '../componentes/visual'
 import { novoId } from '../dados/colecoes'
 import { useDados } from '../dados/contexto'
 import { juntarEstacoes } from '../dominio/estacoes'
@@ -120,6 +121,7 @@ export function Treino() {
   const [nota, setNota] = useState('')
   const [fase, setFase] = useState<'pronto' | 'treinando' | 'avaliando'>('pronto')
   const [editando, setEditando] = useState(false)
+  const [salvo, setSalvo] = useState(false)
   const agora = useAgora(fase === 'treinando', 1000)
   if (!estacao) {
     return (
@@ -151,6 +153,7 @@ export function Treino() {
                   setInicio(Date.now())
                   setFeitos([])
                   setNota('')
+                  setSalvo(false)
                   setFase('treinando')
                 }}
               >
@@ -159,10 +162,12 @@ export function Treino() {
             )}
             {fase === 'treinando' && (
               <div className="mt-3 space-y-3">
-                <p role="timer" className="text-4xl font-semibold tabular-nums">
-                  {resta < 0 && '−'}
-                  {relogio(Math.abs(resta))}
-                </p>
+                <Anel valor={(Math.max(0, resta) / (estacao.minutos * 60_000)) * 100} rotulo="Tempo restante da estação" tamanho={160}>
+                  <p role="timer" className="text-3xl font-semibold tabular-nums">
+                    {resta < 0 && '−'}
+                    {relogio(Math.abs(resta))}
+                  </p>
+                </Anel>
                 {resta < 0 && <p>Tempo esgotado.</p>}
                 <p className="text-base texto-fraco">Fale em voz alta, como na prova. O checklist aparece no fim.</p>
                 <button type="button" className="botao-primario" onClick={() => setFase('avaliando')}>
@@ -171,18 +176,19 @@ export function Treino() {
               </div>
             )}
           </Cartao>
+          {salvo && fase === 'pronto' && <Feito>Treino salvo.</Feito>}
           {fase === 'avaliando' && (
             <Cartao titulo="Autoavaliação">
               <p className="mb-2 text-base">
                 Marque o que você fez: {feitos.length} de {estacao.itens.length}
               </p>
+              <Progresso valor={feitos.length} total={estacao.itens.length} rotulo="Itens feitos" />
               <ul>
                 {estacao.itens.map((item, i) => (
                   <li key={i}>
                     <label className="flex min-h-11 items-center gap-3 py-1 text-base">
                       <input
                         type="checkbox"
-                        className="size-5 shrink-0"
                         checked={feitos.includes(i)}
                         onChange={(e) => setFeitos(e.target.checked ? [...feitos, i] : feitos.filter((x) => x !== i))}
                       />
@@ -202,6 +208,7 @@ export function Treino() {
                     ...estacao,
                     treinos: [...estacao.treinos, { data: hoje, feitos: feitos.length, total: estacao.itens.length, nota: nota.trim() }].slice(-50),
                   })
+                  setSalvo(true)
                   setFase('pronto')
                 }}
               >

@@ -3,6 +3,7 @@ import { Link } from 'react-router'
 import { useSessaoAtiva } from '../auth/Sessao'
 import { Cartao, Tela } from '../componentes/Tela'
 import { CampoNumero, Escolha } from '../componentes/ui'
+import { Tique } from '../componentes/visual'
 import { useDados } from '../dados/contexto'
 import { salvarNomeExibido } from '../dados/perfil'
 import { VERSAO_ESQUEMA } from '../dados/migracoes/rodar'
@@ -86,7 +87,7 @@ function Aparencia() {
               setTema(valor)
             }}
           >
-            {tema === valor && <span aria-hidden="true">✓ </span>}
+            {tema === valor && <Tique className="mr-1.5" />}
             {rotulo}
           </button>
         ))}

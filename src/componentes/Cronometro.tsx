@@ -6,15 +6,17 @@ import { nomeArea, nomeTema } from '../dominio/taxonomia'
 import { CATEGORIAS, type Categoria } from '../dominio/tipos'
 import { cronometro, decorrido, relogio, useAgora, useCronometro } from '../local/cronometro'
 import { Cartao } from './Tela'
-import { Confirmar, Escolha } from './ui'
+import { Confirmar } from './ui'
+import { Feito, LadrilhoCategoria } from './visual'
 
-const OPCOES = Object.entries(CATEGORIAS).map(([valor, rotulo]) => ({ valor: valor as Categoria, rotulo }))
+const OPCOES = Object.entries(CATEGORIAS) as [Categoria, string][]
 
 export function Cronometro() {
   const { gravar, hoje } = useDados()
   const estado = useCronometro()
   const agora = useAgora(estado !== null && estado.inicio !== null)
   const [aviso, setAviso] = useState('')
+  const [registrado, setRegistrado] = useState('')
 
   function encerrar() {
     const fim = cronometro.encerrar()
@@ -33,21 +35,29 @@ export function Cronometro() {
       origem: 'cronometro',
       criadoEm: Date.now(),
     })
-    setAviso(`Registrado: ${formatarMinutos(fim.minutos)} de ${CATEGORIAS[fim.categoria].toLowerCase()}.`)
+    setRegistrado(`Registrado: ${formatarMinutos(fim.minutos)} de ${CATEGORIAS[fim.categoria].toLowerCase()}.`)
   }
 
   return (
     <Cartao titulo="Cronômetro" tutorial="hoje-cronometro">
       {estado ? (
         <div className="space-y-3">
-          <p className="text-base texto-fraco">
-            {CATEGORIAS[estado.categoria]}
-            {estado.tema ? ` · ${nomeTema(estado.tema)}` : estado.area ? ` · ${nomeArea(estado.area)}` : ''}
-            {estado.inicio === null && ' · pausado'}
-          </p>
-          <p role="timer" className="text-4xl font-semibold tabular-nums">
-            {relogio(decorrido(estado, Math.max(agora, estado.inicio ?? 0)))}
-          </p>
+          <div className="flex items-center gap-4">
+            <LadrilhoCategoria categoria={estado.categoria} />
+            <div>
+              <p className="flex items-center gap-2 text-base texto-fraco">
+                {estado.inicio !== null && <span aria-hidden="true" className="pulsa size-2.5 rounded-full bg-(--acento)" />}
+                <span>
+                  {CATEGORIAS[estado.categoria]}
+                  {estado.tema ? ` · ${nomeTema(estado.tema)}` : estado.area ? ` · ${nomeArea(estado.area)}` : ''}
+                  {estado.inicio === null && ' · pausado'}
+                </span>
+              </p>
+              <p role="timer" className="text-5xl font-semibold tabular-nums">
+                {relogio(decorrido(estado, Math.max(agora, estado.inicio ?? 0)))}
+              </p>
+            </div>
+          </div>
           {estado.inicio !== null && decorrido(estado, agora) > 4 * 3_600_000 && (
             <p className="text-base">Está rodando há mais de 4 horas. Se esqueceu ligado, descarte e lance o tempo certo em Metas.</p>
           )}
@@ -76,15 +86,28 @@ export function Cronometro() {
       ) : (
         <div className="space-y-2">
           <p className="text-base texto-fraco">Toque no que vai fazer: o tempo começa a contar, mesmo com a tela bloqueada.</p>
-          <Escolha
-            rotulo="Iniciar cronômetro"
-            opcoes={OPCOES}
-            valor={null}
-            aoMudar={(categoria) => {
-              setAviso('')
-              cronometro.iniciar({ categoria })
-            }}
-          />
+          <div role="group" aria-label="Iniciar cronômetro" className="grid grid-cols-3 gap-2 sm:grid-cols-5">
+            {OPCOES.map(([categoria, rotulo]) => (
+              <button
+                key={categoria}
+                type="button"
+                className="botao-opcao flex flex-col items-center gap-1.5 px-1 py-3"
+                onClick={() => {
+                  setAviso('')
+                  setRegistrado('')
+                  cronometro.iniciar({ categoria })
+                }}
+              >
+                <LadrilhoCategoria categoria={categoria} />
+                <span className="text-sm">{rotulo}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+      {registrado && !estado && (
+        <div className="mt-3">
+          <Feito>{registrado}</Feito>
         </div>
       )}
       {aviso && (

@@ -4,6 +4,7 @@ import { FilaIa } from '../../componentes/FilaIa'
 import { PaginaPdf } from '../../componentes/PaginaPdf'
 import { Cartao, Tela } from '../../componentes/Tela'
 import { Confirmar, Progresso, Voltar } from '../../componentes/ui'
+import { Anel, Feito, Tique } from '../../componentes/visual'
 import { novoId, type Gravador } from '../../dados/colecoes'
 import { useDados, useQuestoes } from '../../dados/contexto'
 import { useServicos } from '../../dados/servicos'
@@ -22,9 +23,10 @@ function Relogio({ prova, tentativa }: { prova: Prova; tentativa: Tentativa }) {
   return (
     <Cartao>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
+        <Anel valor={(Math.max(0, resta) / (prova.duracaoMin * 60_000)) * 100} rotulo="Tempo restante do simulado" tamanho={64} />
+        <div className="min-w-0 flex-1">
           <p className="text-sm texto-fraco">{resta >= 0 ? 'Tempo restante' : 'Tempo esgotado há'}</p>
-          <p role="timer" className="text-3xl font-semibold tabular-nums">
+          <p role="timer" className="text-4xl font-semibold tabular-nums">
             {relogio(Math.abs(resta))}
           </p>
           {feitas > 0 && (
@@ -117,10 +119,17 @@ export function Responder() {
             role="radio"
             aria-checked={sim}
             aria-label={`Questão ${n}, ${l}`}
-            className={`botao-opcao min-w-11 flex-1 px-0 ${sim ? 'border-marca! bg-marca! font-semibold text-white dark:bg-teal-300! dark:text-stone-950' : ''}`}
+            className="group grid min-h-11 min-w-0 flex-1 place-items-center"
             onClick={() => marcar(n, l)}
           >
-            {l}
+            <span
+              className={`relative grid size-10 place-items-center overflow-hidden rounded-full border-2 text-base transition-transform duration-150 group-active:scale-90 ${
+                sim ? 'border-(--acento) font-semibold text-(--sobre-acento)' : 'border-stone-300 dark:border-stone-600'
+              }`}
+            >
+              {sim && <span aria-hidden="true" className="tinta absolute -inset-0.5 rounded-full bg-(--acento)" />}
+              <span className="relative">{l}</span>
+            </span>
           </button>
         )
       })}
@@ -143,7 +152,7 @@ export function Responder() {
           type="button"
           aria-pressed={tentativa.duvidas.includes(n)}
           aria-label={`Questão ${n} em dúvida`}
-          className={`botao-opcao w-11 px-0 ${tentativa.duvidas.includes(n) ? 'botao-opcao-ativo' : ''}`}
+          className={`botao-opcao w-11 rounded-full px-0 ${tentativa.duvidas.includes(n) ? 'botao-opcao-ativo' : ''}`}
           onClick={() => duvida(n)}
         >
           ?
@@ -167,6 +176,11 @@ export function Responder() {
             {tentativa.duvidas.length > 0 && ` · ${tentativa.duvidas.length} em dúvida`}
           </p>
           <Progresso valor={feitas} total={prova.total} rotulo="Questões respondidas" />
+          {feitas === prova.total && (
+            <div className="mt-3">
+              <Feito>Tudo respondido. Quando quiser, é só corrigir.</Feito>
+            </div>
+          )}
         </div>
         {tentativa.modo === 'pencil' && !lendo && feitas === 0 && !temChave && (
           <p className="text-base texto-fraco">Passe suas respostas para a grade, com o PDF ao lado.</p>
@@ -180,7 +194,7 @@ export function Responder() {
           {mostrarTexto && (
             <Cartao titulo={`Questão ${atual}`}>
               {q ? (
-                <TextoQuestao questao={q} marcada={tentativa.respostas[atual - 1]} aoMarcar={(l) => marcar(atual, l)} />
+                <TextoQuestao key={atual} questao={q} marcada={tentativa.respostas[atual - 1]} aoMarcar={(l) => marcar(atual, l)} />
               ) : (
                 <>
                   <p className="texto-fraco">{dados === undefined ? 'Carregando…' : 'Sem o texto desta questão. Veja no PDF.'}</p>
@@ -194,7 +208,7 @@ export function Responder() {
                 </details>
               )}
               <div className="mt-3 flex flex-wrap justify-between gap-2">
-                <button type="button" className="botao-secundario" disabled={atual === 1} onClick={() => setAtual(atual - 1)}>
+                <button type="button" className="botao-secundario px-3.5" disabled={atual === 1} onClick={() => setAtual(atual - 1)}>
                   Anterior
                 </button>
                 <button
@@ -203,9 +217,10 @@ export function Responder() {
                   className={`botao-opcao px-3 ${tentativa.duvidas.includes(atual) ? 'botao-opcao-ativo' : ''}`}
                   onClick={() => duvida(atual)}
                 >
-                  {tentativa.duvidas.includes(atual) ? '✓ Em dúvida' : 'Em dúvida'}
+                  {tentativa.duvidas.includes(atual) && <Tique className="mr-1.5" />}
+                  Em dúvida
                 </button>
-                <button type="button" className="botao-secundario" disabled={atual === prova.total} onClick={() => setAtual(atual + 1)}>
+                <button type="button" className="botao-secundario px-3.5" disabled={atual === prova.total} onClick={() => setAtual(atual + 1)}>
                   Próxima
                 </button>
               </div>

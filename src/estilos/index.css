@@ -1,11 +1,27 @@
 @import 'tailwindcss';
+/* Lexend: desenhada para facilitar a leitura. Vem junto com o app, então funciona offline. */
+@import '@fontsource-variable/lexend';
 
 /* Modo escuro controlado pelo app (Automático / Claro / Escuro), não só pelo sistema. */
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --color-marca: #1f4e5f;
-  --color-marca-forte: #173d4a;
+  --color-marca: #1a5a68;
+  --color-marca-forte: #124450;
+  --color-teal-300: #86d8cb;
+  /* Neutros com um fundo de verde-água, no lugar do cinza quente. */
+  --color-stone-50: #f1f6f5;
+  --color-stone-100: #e6eeec;
+  --color-stone-200: #d6e1de;
+  --color-stone-300: #b9c9c5;
+  --color-stone-400: #8b9e99;
+  --color-stone-500: #5a6d69;
+  --color-stone-600: #475955;
+  --color-stone-700: #344440;
+  --color-stone-800: #243331;
+  --color-stone-900: #14201e;
+  --color-stone-950: #0b1413;
+  --font-titulo: 'Lexend Variable', var(--font-sans);
   --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, 'Segoe UI', Roboto, sans-serif;
 }
 
@@ -20,6 +36,12 @@
   }
   /* Séries dos gráficos: paleta validada para daltonismo, com passos próprios no escuro. */
   html {
+    --acento: var(--color-marca);
+    --sobre-acento: #fff;
+    --trilho: #d9e6e4;
+    --erro: #b3372c;
+    --meta: var(--color-stone-900);
+    --ponto: var(--color-stone-400);
     --serie-1: #257de0;
     --serie-2: #f47230;
     --serie-3: #00b894;
@@ -27,6 +49,11 @@
     --serie-5: #ee7fac;
   }
   html.dark {
+    --acento: var(--color-teal-300);
+    --sobre-acento: #0b1413;
+    --trilho: #2a3d3a;
+    --erro: #f4a295;
+    --meta: #fff;
     --serie-1: #338ced;
     --serie-2: #e76624;
     --serie-3: #00a888;
@@ -36,6 +63,44 @@
   body {
     @apply bg-stone-50 text-base text-stone-900 antialiased dark:bg-stone-950 dark:text-stone-100;
     font-family: var(--font-sans);
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-titulo);
+    letter-spacing: -0.01em;
+  }
+
+  /* Caixa de marcar igual à bolinha do cartão-resposta: enche e desenha o tique. */
+  input[type='checkbox'] {
+    appearance: none;
+    display: inline-grid;
+    place-content: center;
+    flex-shrink: 0;
+    width: 1.625rem;
+    height: 1.625rem;
+    border: 2px solid var(--color-stone-400);
+    border-radius: 999px;
+    background: transparent;
+    transition:
+      background-color 0.18s ease-out,
+      border-color 0.18s ease-out;
+  }
+  input[type='checkbox']::before {
+    content: '';
+    width: 0.9rem;
+    height: 0.9rem;
+    background: var(--sobre-acento);
+    clip-path: polygon(8% 52%, 22% 38%, 40% 56%, 78% 14%, 92% 28%, 40% 86%);
+    transform: scale(0);
+    transition: transform 0.22s cubic-bezier(0.3, 1.5, 0.6, 1);
+  }
+  input[type='checkbox']:checked {
+    background: var(--acento);
+    border-color: var(--acento);
+  }
+  input[type='checkbox']:checked::before {
+    transform: scale(1);
   }
   button,
   a,
@@ -57,7 +122,73 @@
     @apply flex min-h-12 items-center justify-between gap-3 px-4 py-2 text-base;
   }
   .lista {
-    @apply divide-y divide-stone-200 overflow-hidden rounded-2xl border border-stone-200 bg-white dark:divide-stone-800 dark:border-stone-800 dark:bg-stone-900;
+    @apply divide-y divide-stone-200 overflow-hidden rounded-3xl border border-stone-200 bg-white dark:divide-stone-800 dark:border-stone-800 dark:bg-stone-900;
+  }
+
+  .cartao {
+    @apply rounded-3xl border border-stone-200 bg-white p-4 sm:p-5 dark:border-stone-800 dark:bg-stone-900;
+  }
+  /* Bloco de destaque da tela Hoje e do resultado da prova. As peças de progresso se adaptam pelas variáveis. */
+  .painel {
+    --acento: #a3e6da;
+    --sobre-acento: #10363f;
+    --trilho: rgb(255 255 255 / 0.2);
+    --erro: #ffc2b8;
+    --meta: #fff;
+    --ponto: rgb(255 255 255 / 0.65);
+    @apply rounded-3xl bg-marca p-5 text-white dark:bg-[#17393d];
+  }
+  .painel .texto-fraco {
+    @apply text-white/80;
+  }
+  .painel .botao-texto {
+    @apply text-white underline;
+  }
+  .numero {
+    font-family: var(--font-titulo);
+    font-variant-numeric: tabular-nums;
+  }
+  .ladrilho {
+    --tom: var(--acento);
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 0.875rem;
+    color: color-mix(in oklab, var(--tom) 72%, black);
+    background: color-mix(in oklab, var(--tom) 16%, transparent);
+  }
+  .dark .ladrilho {
+    color: color-mix(in oklab, var(--tom) 70%, white);
+    background: color-mix(in oklab, var(--tom) 22%, transparent);
+  }
+
+  /* Mapa da prova. */
+  .mapa {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .mapa span[data-r] {
+    width: 11px;
+    height: 11px;
+    border-radius: 999px;
+    border: 2px solid transparent;
+    animation: surge 0.25s ease-out both;
+    animation-delay: calc(var(--i, 0) * 5ms);
+  }
+  .mapa span[data-r='certa'] {
+    background: var(--acento);
+  }
+  .mapa span[data-r='errada'] {
+    border-color: var(--erro);
+  }
+  .mapa span[data-r='branco'],
+  .mapa span[data-r='anulada'],
+  .mapa span[data-r='sem-gabarito'] {
+    border: 0;
+    background: radial-gradient(circle, var(--ponto) 0 2px, transparent 2.5px);
   }
 
   /* Fonte de 16 px ou mais em campos: evita o zoom automático do iOS. */
@@ -77,24 +208,108 @@
 
   /* Alvos de toque com pelo menos 44 px. */
   .botao-primario {
-    @apply inline-flex min-h-11 items-center justify-center rounded-xl bg-marca px-4 text-base font-semibold text-white active:bg-marca-forte disabled:opacity-60 dark:bg-teal-300 dark:text-stone-950;
+    @apply inline-flex min-h-11 items-center justify-center rounded-full bg-marca px-5 text-base font-semibold text-white transition-transform duration-150 active:scale-97 active:bg-marca-forte disabled:opacity-60 dark:bg-teal-300 dark:text-stone-950;
   }
   .botao-secundario {
-    @apply inline-flex min-h-11 items-center justify-center rounded-xl border border-stone-300 px-4 text-base dark:border-stone-700;
+    @apply inline-flex min-h-11 items-center justify-center rounded-full border border-stone-300 bg-white px-5 text-base transition-transform duration-150 active:scale-97 disabled:opacity-50 dark:border-stone-700 dark:bg-stone-900;
   }
   .botao-secundario-invertido {
-    @apply inline-flex min-h-11 items-center justify-center rounded-xl px-3 text-base opacity-80;
+    @apply inline-flex min-h-11 items-center justify-center rounded-full px-3 text-base opacity-80;
   }
   .botao-perigo {
-    @apply inline-flex min-h-11 items-center justify-center rounded-xl bg-red-800 px-4 text-base font-semibold text-white dark:bg-red-300 dark:text-stone-950;
+    @apply inline-flex min-h-11 items-center justify-center rounded-full bg-red-800 px-5 text-base font-semibold text-white dark:bg-red-300 dark:text-stone-950;
   }
   .botao-texto {
     @apply inline-flex min-h-11 items-center justify-center px-2 text-base text-marca underline-offset-4 active:underline dark:text-teal-300;
   }
   .botao-opcao {
-    @apply min-h-11 rounded-xl border border-stone-300 px-2 text-base dark:border-stone-700;
+    @apply min-h-11 rounded-2xl border border-stone-300 px-2 text-base transition-[background-color,border-color,transform] duration-150 active:scale-97 dark:border-stone-700;
   }
   .botao-opcao-ativo {
     @apply border-marca bg-marca/10 font-semibold dark:border-teal-300 dark:bg-teal-300/10;
+  }
+}
+
+/* Movimento: curto, e só para mostrar o que mudou. */
+@layer utilities {
+  .risco {
+    stroke-dasharray: 1;
+    animation: risco 0.32s ease-out both;
+  }
+  .risco-depois {
+    animation-delay: 0.16s;
+  }
+  .tinta {
+    transform-origin: center;
+    animation: tinta 0.28s cubic-bezier(0.3, 1.4, 0.6, 1) both;
+  }
+  .surge {
+    animation: surge 0.28s ease-out both;
+  }
+  .anel {
+    animation: anel 0.9s cubic-bezier(0.25, 0.8, 0.3, 1) both;
+    transition: stroke-dashoffset 0.6s ease-out;
+  }
+  .barra {
+    transform-origin: left;
+    animation: barra 0.7s cubic-bezier(0.25, 0.8, 0.3, 1) both;
+    transition: width 0.4s ease-out;
+  }
+  .enche {
+    transform-origin: bottom;
+    animation: enche 0.7s cubic-bezier(0.25, 0.8, 0.3, 1) both;
+    transition: height 0.6s ease-out;
+  }
+  .pulsa {
+    animation: pulsa 2.4s ease-in-out infinite;
+  }
+}
+@keyframes risco {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes tinta {
+  from {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+}
+@keyframes surge {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes anel {
+  from {
+    stroke-dashoffset: 100;
+  }
+}
+@keyframes barra {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes enche {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes pulsa {
+  50% {
+    opacity: 0.35;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

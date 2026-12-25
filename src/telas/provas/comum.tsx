@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from 'react'
 import { Cartao } from '../../componentes/Tela'
 import { Confirmar } from '../../componentes/ui'
+import { CheckAnimado } from '../../componentes/visual'
 import { acharArea, acharTema } from '../../dominio/taxonomia'
 import type { Classificacao } from '../../dominio/taxonomia'
 import type { Prova, Questao } from '../../dominio/tipos'
@@ -44,8 +45,8 @@ export function TextoQuestao({
   aoMarcar?: (letra: string) => void
 }) {
   return (
-    <div className="space-y-3">
-      <p className="text-base leading-relaxed whitespace-pre-wrap">{questao.enunciado}</p>
+    <div className="surge space-y-4">
+      <p className="text-[1.0625rem] leading-relaxed whitespace-pre-wrap">{questao.enunciado}</p>
       <ul className="space-y-2">
         {Object.entries(questao.alternativas).map(([letra, texto]) => {
           const certa = gabarito === letra
@@ -56,14 +57,17 @@ export function TextoQuestao({
                 <button
                   type="button"
                   aria-pressed={sua}
-                  className={`min-h-11 w-full rounded-xl border p-3 text-left text-base ${sua ? 'botao-opcao-ativo border-2' : 'border-stone-300 dark:border-stone-700'}`}
+                  className={`flex min-h-12 w-full items-start gap-3 rounded-2xl border-2 p-3 text-left text-base transition-colors duration-150 ${sua ? 'border-(--acento) bg-(--acento)/8' : 'border-stone-200 dark:border-stone-700'}`}
                   onClick={() => aoMarcar(letra)}
                 >
-                  <strong>
-                    {sua && '✓ '}
-                    {letra}
-                  </strong>{' '}
-                  {texto}
+                  {sua ? (
+                    <CheckAnimado />
+                  ) : (
+                    <span aria-hidden="true" className="size-6 shrink-0 rounded-full border-2 border-stone-300 dark:border-stone-600" />
+                  )}
+                  <span>
+                    <strong>{letra}</strong> {texto}
+                  </span>
                 </button>
               </li>
             )
@@ -71,9 +75,9 @@ export function TextoQuestao({
           return (
             <li
               key={letra}
-              className={`rounded-xl border p-3 text-base ${
+              className={`rounded-2xl border p-3 text-base ${
                 certa
-                  ? 'border-2 border-marca dark:border-teal-300'
+                  ? 'border-2 border-(--acento) bg-(--acento)/8'
                   : sua
                     ? 'border-2 border-dashed border-red-700 dark:border-red-300'
                     : 'border-stone-200 dark:border-stone-800'

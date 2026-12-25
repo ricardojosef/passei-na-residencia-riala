@@ -1,7 +1,9 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router'
+import { IconeErros } from '../componentes/icones'
 import { Cartao, Tela } from '../componentes/Tela'
 import { Campo, Escolha, SeletorTema, Selo } from '../componentes/ui'
+import { BarraRotulada, iconeDaArea, Ladrilho, Tique, Vazio } from '../componentes/visual'
 import { useDados } from '../dados/contexto'
 import { usePrioridades } from '../dados/estudo'
 import { filtrarErros, listarErros, type FiltroErros } from '../dominio/erros'
@@ -23,23 +25,29 @@ export function Erros() {
     setFiltro({ ...filtro, ...f })
     setLimite(POR_VEZ)
   }
+  const resolvidos = todos.filter((e) => e.resolvida).length
   const comErro = provas.filter((p) => todos.some((e) => e.prova.id === p.id))
 
   return (
     <Tela titulo="Erros">
       {todos.length === 0 ? (
         <Cartao>
-          <p className="text-base texto-fraco">
+          <Vazio
+            icone={IconeErros}
+            acao={
+              carregado && (
+                <Link className="botao-secundario" to="/provas">
+                  Ir para Provas
+                </Link>
+              )
+            }
+          >
             {carregado ? 'Nenhum erro ainda. Eles aparecem aqui quando você corrige uma prova.' : 'Carregando…'}
-          </p>
-          {carregado && (
-            <Link className="botao-secundario mt-3" to="/provas">
-              Ir para Provas
-            </Link>
-          )}
+          </Vazio>
         </Cartao>
       ) : (
         <>
+          <BarraRotulada rotulo="Erros resolvidos" detalhe={`${resolvidos} de ${todos.length}`} valor={(resolvidos / todos.length) * 100} />
           <Cartao tutorial="erros-filtros">
             <div className="space-y-3">
               <Escolha
@@ -90,7 +98,8 @@ export function Erros() {
               {visiveis.slice(0, limite).map((e) => (
                 <li key={`${e.tentativa.id}-${e.numero}`}>
                   <Link className="linha" to={`/provas/${e.prova.id}/questao/${e.tentativa.id}/${e.numero}`}>
-                    <span className="min-w-0">
+                    <Ladrilho icone={iconeDaArea(e.classificacao?.area)} />
+                    <span className="min-w-0 flex-1">
                       <span className="block font-medium">
                         {e.prova.titulo}, questão {e.numero}
                       </span>
@@ -100,7 +109,7 @@ export function Erros() {
                         {e.chute && ' (acertou)'}
                       </span>
                     </span>
-                    {e.resolvida && <Selo>✓ Resolvida</Selo>}
+                    {e.resolvida && <Selo><Tique className="mr-1" />Resolvida</Selo>}
                   </Link>
                 </li>
               ))}

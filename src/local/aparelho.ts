@@ -18,7 +18,7 @@ const consultaEscuro = () => window.matchMedia('(prefers-color-scheme: dark)')
 export function aplicarTema(tema: Tema = lerTema()): void {
   const escuro = tema === 'escuro' || (tema === 'sistema' && consultaEscuro().matches)
   document.documentElement.classList.toggle('dark', escuro)
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', escuro ? '#0c0a09' : '#f5f5f4')
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', escuro ? '#0b1413' : '#f1f6f5')
 }
 
 export function salvarTema(tema: Tema): void {

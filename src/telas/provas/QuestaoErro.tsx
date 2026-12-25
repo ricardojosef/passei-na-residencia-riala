@@ -4,6 +4,7 @@ import { PaginaPdf } from '../../componentes/PaginaPdf'
 import { Cartao, Tela } from '../../componentes/Tela'
 import { EditorCard } from '../../componentes/EditorCard'
 import { Campo, Selo, Voltar } from '../../componentes/ui'
+import { CheckAnimado } from '../../componentes/visual'
 import { useDados, useExplicacoes, useQuestoes } from '../../dados/contexto'
 import { usePrioridades } from '../../dados/estudo'
 import { useServicos } from '../../dados/servicos'
@@ -184,12 +185,13 @@ export function QuestaoErro() {
                 <button
                   type="button"
                   aria-pressed={resolvida}
-                  className={`botao-opcao mt-3 px-3 ${resolvida ? 'botao-opcao-ativo' : ''}`}
+                  className={`botao-opcao mt-4 flex w-full items-center gap-3 px-3 py-2 text-left ${resolvida ? 'botao-opcao-ativo' : ''}`}
                   onClick={() =>
                     gravar.mudar('tentativas', t.id, { resolvidas: resolvida ? t.resolvidas.filter((x) => x !== n) : [...t.resolvidas, n] })
                   }
                 >
-                  {resolvida ? '✓ Resolvida no caderno' : 'Marcar como resolvida'}
+                  {resolvida ? <CheckAnimado /> : <span aria-hidden="true" className="size-6 shrink-0 rounded-full border-2 border-stone-300 dark:border-stone-600" />}
+                  {resolvida ? 'Resolvida no caderno' : 'Marcar como resolvida'}
                 </button>
               </Cartao>
             )}

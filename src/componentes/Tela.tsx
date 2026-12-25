@@ -4,9 +4,9 @@ import { IndicadorSincronizacao } from './IndicadorSincronizacao'
 /** Moldura comum das telas: título e conteúdo com largura de leitura confortável. */
 export function Tela({ titulo, larga = false, children }: { titulo: string; larga?: boolean; children: ReactNode }) {
   return (
-    <div className={`mx-auto w-full px-4 pb-8 sm:px-6 ${larga ? 'max-w-6xl' : 'max-w-3xl'}`}>
+    <div className={`surge mx-auto w-full px-4 pb-8 sm:px-6 ${larga ? 'max-w-6xl' : 'max-w-3xl'}`}>
       <header className="flex min-h-14 items-center justify-between gap-3 pt-4 pb-2">
-        <h1 className="text-2xl font-semibold tracking-tight">{titulo}</h1>
+        <h1 className="text-3xl font-semibold">{titulo}</h1>
         <span className="lg:hidden">
           <IndicadorSincronizacao />
         </span>
@@ -17,13 +17,18 @@ export function Tela({ titulo, larga = false, children }: { titulo: string; larg
 }
 
 /** `tutorial`: nome pelo qual o tutorial encontra e destaca o cartão. */
-export function Cartao({ titulo, tutorial, children }: { titulo?: string; tutorial?: string; children: ReactNode }) {
+export function Cartao({ titulo, tutorial, icone, children }: { titulo?: string; tutorial?: string; icone?: ReactNode; children: ReactNode }) {
   return (
     <section
       data-tutorial={tutorial}
-      className="scroll-mt-20 rounded-2xl border border-stone-200 bg-white p-4 dark:border-stone-800 dark:bg-stone-900"
+      className="cartao scroll-mt-20"
     >
-      {titulo && <h2 className="mb-2 text-lg font-semibold">{titulo}</h2>}
+      {titulo && (
+        <h2 className="mb-3 flex items-center gap-3 text-lg font-semibold">
+          {icone}
+          {titulo}
+        </h2>
+      )}
       {children}
     </section>
   )

@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { sendPasswordResetEmail } from 'firebase/auth'
 import { obterServicos } from '../firebase/inicializacao'
+import { CheckAnimado } from '../componentes/visual'
 import { NOME_PADRAO } from '../dominio/nome'
 
 const MENSAGENS: Record<string, string> = {
@@ -60,8 +61,14 @@ export function Entrada({ entrar }: { entrar: (email: string, senha: string) => 
 
   return (
     <main className="flex min-h-dvh items-center justify-center px-4 pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]">
-      <form onSubmit={(e) => void aoEnviar(e)} className="w-full max-w-sm space-y-4" noValidate>
-        <h1 className="pb-2 text-center text-3xl font-semibold tracking-tight">{NOME_PADRAO}</h1>
+      <form onSubmit={(e) => void aoEnviar(e)} className="cartao surge w-full max-w-sm space-y-4 py-8" noValidate>
+        {/* Uma linha do cartão-resposta, com a certa marcada. */}
+        <div aria-hidden="true" className="flex items-center justify-center gap-3">
+          {[0, 1, 2, 3].map((i) =>
+            i === 2 ? <CheckAnimado key={i} tamanho={36} /> : <span key={i} className="size-8 rounded-full border-2 border-stone-300 dark:border-stone-700" />,
+          )}
+        </div>
+        <h1 className="pb-2 text-center text-3xl font-semibold">{NOME_PADRAO}</h1>
         <label className="block space-y-1">
           <span className="text-base">E-mail</span>
           <input

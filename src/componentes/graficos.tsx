@@ -245,7 +245,7 @@ export function LinhaNotas({
         </g>
       ))}
       {ultimo && (
-        <text x={x(pontos.length - 1)} y={y(ultimo.valor) + 22} textAnchor="middle" className="fill-stone-900 text-[14px] font-semibold dark:fill-stone-100">
+        <text x={x(pontos.length - 1)} y={y(ultimo.valor) - 13} textAnchor="middle" strokeWidth={4} paintOrder="stroke" className="fill-stone-900 stroke-white text-[14px] font-semibold dark:fill-stone-100 dark:stroke-stone-900">
           {pct(ultimo.valor)}
         </text>
       )}

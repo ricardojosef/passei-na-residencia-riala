@@ -21,6 +21,7 @@
     "regras:publicar": "firebase deploy --only firestore:rules,firestore:indexes"
   },
   "dependencies": {
+    "@fontsource-variable/lexend": "^5.3.1",
     "dexie": "^4.4.7",
     "firebase": "^13.5.1",
     "pdfjs-dist": "^6.5.438",

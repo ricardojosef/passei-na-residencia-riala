@@ -1,3 +1,4 @@
+import { Tique } from '../../componentes/visual'
 import { MOTIVOS, type Motivo } from '../../dominio/tipos'
 
 /** Um toque para marcar o motivo. Em acerto, só importa se foi chute. */
@@ -13,7 +14,7 @@ export function Motivos({ valor, acertou, aoMudar }: { valor: Motivo | undefined
           className={`botao-opcao px-3 ${valor === m ? 'botao-opcao-ativo' : ''}`}
           onClick={() => aoMudar(m)}
         >
-          {valor === m && <span aria-hidden="true">✓ </span>}
+          {valor === m && <Tique className="mr-1.5" />}
           {acertou ? 'Acertei no chute' : rotulo}
         </button>
       ))}

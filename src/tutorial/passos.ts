@@ -2,7 +2,7 @@
  * Roteiro do tutorial. Ao mudar uma tela, reescreva o passo dela e aumente
  * VERSAO_TUTORIAL: o tutorial volta a abrir uma vez em cada conta.
  */
-export const VERSAO_TUTORIAL = 2
+export const VERSAO_TUTORIAL = 3
 
 export interface Passo {
   id: string
@@ -50,7 +50,7 @@ const PASSOS: readonly Passo[] = [
   {
     id: 'semana',
     titulo: 'A meta é da semana',
-    texto: 'Perdeu a terça? As horas se redistribuem até domingo. Marque os dias de plantão em Mais → Metas e tempo.',
+    texto: 'Cada bolinha é um dia e enche conforme você estuda. Perdeu a terça? As horas se redistribuem até domingo. Marque os dias de plantão em Mais → Metas e tempo.',
     caminho: '/hoje',
     alvo: 'hoje-semana',
   },
@@ -58,7 +58,7 @@ const PASSOS: readonly Passo[] = [
     id: 'provas',
     titulo: 'Provas: traga as suas',
     texto:
-      'Importar prova lê o PDF e o gabarito. Depois, marque as respostas na grade, faça um simulado com relógio ou envie o PDF já respondido com o Pencil. Fez no MedCel? Use Registrar questões.',
+      'O anel mostra sua nota, e cada bolinha é uma questão: cheia é certa, vazada é errada. Importar prova lê o PDF e o gabarito. Depois, marque as respostas na grade, faça um simulado com relógio ou envie o PDF já respondido com o Pencil. Fez no MedCel? Use Registrar questões.',
     caminho: '/provas',
     alvo: 'provas-acoes',
   },

@@ -1,6 +1,7 @@
 import { useId, useState, type ReactNode } from 'react'
 import { Link } from 'react-router'
 import { acharArea, AREAS } from '../dominio/taxonomia'
+import { Tique } from './visual'
 
 export function Voltar({ para, children }: { para: string; children: ReactNode }) {
   return (
@@ -42,7 +43,7 @@ export function Escolha<T extends string>({
           className={`botao-opcao px-3 ${valor === o.valor ? 'botao-opcao-ativo' : ''}`}
           onClick={() => aoMudar(o.valor)}
         >
-          {valor === o.valor && <span aria-hidden="true">✓ </span>}
+          {valor === o.valor && <Tique className="mr-1.5" />}
           {o.rotulo}
         </button>
       ))}
@@ -113,7 +114,7 @@ export function Confirmar({
     )
   }
   return (
-    <div role="group" aria-label={pergunta} className="w-full space-y-2 rounded-xl border border-stone-300 p-3 dark:border-stone-700">
+    <div role="group" aria-label={pergunta} className="surge w-full space-y-2 rounded-2xl border border-stone-300 p-3 dark:border-stone-700">
       <p className="text-base">{pergunta}</p>
       <div className="flex flex-wrap gap-2">
         <button type="button" className="botao-secundario" onClick={() => setAberto(false)}>
@@ -143,9 +144,9 @@ export function Progresso({ valor, total, rotulo }: { valor: number; total: numb
       aria-valuenow={Math.round(pct)}
       aria-valuemin={0}
       aria-valuemax={100}
-      className="h-2 overflow-hidden rounded-full bg-marca/15 dark:bg-teal-300/20"
+      className="h-2.5 overflow-hidden rounded-full bg-(--trilho)"
     >
-      <div className="h-full rounded-full bg-marca dark:bg-teal-300" style={{ width: `${pct}%` }} />
+      <div className="barra h-full rounded-full bg-(--acento)" style={{ width: `${pct}%` }} />
     </div>
   )
 }
@@ -168,7 +169,7 @@ export function Numero({ rotulo, valor, nota }: { rotulo: string; valor: string;
   return (
     <div className="min-w-0">
       <p className="text-sm texto-fraco">{rotulo}</p>
-      <p className="text-2xl font-semibold">{valor}</p>
+      <p className="numero text-2xl font-semibold">{valor}</p>
       {nota && <p className="text-sm texto-fraco">{nota}</p>}
     </div>
   )
