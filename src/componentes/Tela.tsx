@@ -6,8 +6,8 @@ export function Tela({ titulo, larga = false, children }: { titulo: string; larg
   return (
     <div className={`surge mx-auto w-full px-4 pb-8 sm:px-6 ${larga ? 'max-w-6xl' : 'max-w-3xl'}`}>
       <header className="flex min-h-14 items-center justify-between gap-3 pt-4 pb-2">
-        <h1 className="text-3xl font-semibold">{titulo}</h1>
-        <span className="lg:hidden">
+        <h1 className="min-w-0 text-2xl font-semibold wrap-anywhere hyphens-auto sm:text-3xl">{titulo}</h1>
+        <span className="shrink-0 lg:hidden">
           <IndicadorSincronizacao />
         </span>
       </header>
