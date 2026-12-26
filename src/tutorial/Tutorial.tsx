@@ -5,7 +5,7 @@ import { salvarTutorialVisto } from '../dados/perfil'
 import { estaInstalado } from '../local/aparelho'
 import { ContextoTutorial } from './contexto'
 import { deveAbrirSozinho, passosPara, VERSAO_TUTORIAL, type Passo } from './passos'
-import { posicionarBalao, type Retangulo } from './posicao'
+import { posicionarBalao, recortarAlvo, type Retangulo } from './posicao'
 
 const FOLGA = 6
 
@@ -41,13 +41,11 @@ function useMedidas(alvo: string | undefined, refBalao: React.RefObject<HTMLElem
       const retangulo = r
         ? { x: r.x - FOLGA, y: r.y - FOLGA, largura: r.width + 2 * FOLGA, altura: r.height + 2 * FOLGA }
         : null
+      const tamanho = { largura: balao.offsetWidth, altura: balao.offsetHeight }
+      const tela = { largura: document.documentElement.clientWidth, altura: window.innerHeight }
       const novas: Medidas = {
-        alvo: retangulo,
-        balao: posicionarBalao(
-          retangulo,
-          { largura: balao.offsetWidth, altura: balao.offsetHeight },
-          { largura: document.documentElement.clientWidth, altura: window.innerHeight },
-        ),
+        alvo: recortarAlvo(retangulo, tamanho, tela),
+        balao: posicionarBalao(retangulo, tamanho, tela),
       }
       const chave = JSON.stringify(novas)
       if (chave === anterior) return

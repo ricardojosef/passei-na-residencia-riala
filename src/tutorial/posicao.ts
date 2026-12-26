@@ -10,6 +10,8 @@ export interface Retangulo extends Tamanho {
 
 const MARGEM = 16
 const DISTANCIA = 16
+/** Menos que isto de destaque não mostra nada de útil. */
+const DESTAQUE_MINIMO = 64
 /** A partir daqui a navegação é lateral, e o balão fica melhor ao lado dela. */
 const LARGURA_BARRA_LATERAL = 1024
 
@@ -33,6 +35,20 @@ export function posicionarBalao(alvo: Retangulo | null, balao: Tamanho, tela: Ta
   if (abaixo + balao.altura + MARGEM <= tela.altura) return { x, y: abaixo }
   const acima = alvo.y - DISTANCIA - balao.altura
   if (acima >= MARGEM) return { x, y: acima }
-  // Não cabe em lugar nenhum (tela muito baixa): encosta embaixo.
+  // Não cabe em lugar nenhum: encosta embaixo, e `recortarAlvo` encurta o destaque.
   return { x, y: limitar(tela.altura, balao.altura, tela.altura) }
+}
+
+/**
+ * Alvo alto demais para dividir a tela com o balão (iPhone, letra grande): destaca só
+ * o começo dele, para o balão não cobrir o que está explicando.
+ */
+export function recortarAlvo(alvo: Retangulo | null, balao: Tamanho, tela: Tamanho): Retangulo | null {
+  if (!alvo) return null
+  const b = posicionarBalao(alvo, balao, tela)
+  const separados =
+    b.x >= alvo.x + alvo.largura || b.y >= alvo.y + alvo.altura || b.y + balao.altura <= alvo.y
+  if (separados) return alvo
+  const altura = b.y - DISTANCIA - alvo.y
+  return altura >= DESTAQUE_MINIMO ? { ...alvo, altura } : alvo
 }
